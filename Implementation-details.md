@@ -1,3 +1,5 @@
+This page will explain the implementation of the most important elements of the jTDC.
+
 # BRAM recorder
 
 <img align="right" src="https://raw.githubusercontent.com/jobisoft/jTDC/master/documentation/basic_recorder.png">
@@ -10,4 +12,4 @@ On Xilinx Spartan6, a single BRAM can be configured as 32x512, which provides st
 * 9bit-BRAM-address is incremented on each clock cycle.
 * Input status of 32 data channels used as BRAM input
 
-This setup allows to reconstruct the input status of all 32 channels for the last 2500 ns (up to) without dropping a hit, if two hits are not within 5ns (double pulse resolution).
+This setup allows to reconstruct the input status of all 32 channels for the last 2500 ns (up to) without missing a hit, if two hits are not within 5ns (double pulse resolution).
