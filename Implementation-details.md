@@ -20,4 +20,4 @@ A dedicated trigger channel is used to stop the recording.
 
 <img align="center" src="https://raw.githubusercontent.com/jobisoft/jTDC/master/documentation/simple_tdc.png">
 
-A busy flag indicates, wether the tdc is recording or waiting for readout, which is done by sending a "readnext" command via VME, to decrement the 9bit-BRAM-address.
+A busy flag indicates, whether the tdc is recording or waiting for readout. The readout is controlled by sending "readnext" commands via VME, to decrement the 9bit-BRAM-address. The currently addressed memory cell can be read via VME. After all data has been read, a "restart" command is issued and the tdc switches back to recording mode.
