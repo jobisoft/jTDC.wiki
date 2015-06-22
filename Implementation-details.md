@@ -18,6 +18,6 @@ This setup allows to reconstruct the input status of all 32 channels for the las
 
 A dedicated trigger channel is used to stop the recording. 
 
-<img align="right" src="https://raw.githubusercontent.com/jobisoft/jTDC/master/documentation/simple_tdc.png">
+<img align="center" src="https://raw.githubusercontent.com/jobisoft/jTDC/master/documentation/simple_tdc.png">
 
 A busy flag indicates, wether the tdc is recording or waiting for readout, which is done by sending a "readnext" command via VME, to decrement the 9bit-BRAM-address.
