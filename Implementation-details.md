@@ -1,0 +1,12 @@
+# BRAM recorder
+
+<img align="right" src="https://raw.githubusercontent.com/jobisoft/jTDC/master/documentation/basic_recorder.png">
+
+The central element of the jTDC is the BRAM recorder. Since most FPGAs feature lots of on-chip-memory (BRAM), the input status of each data channel (hit or no hit) is directly stored in the BRAM without doing any buffering, filtering or sorting. 
+
+On Xilinx Spartan6, a single BRAM can be configured as 32x512, which provides storage for 512 32bit words (9 bit address space). Consider the following setup: 
+
+* BRAM is driven by a 200MHz clock and always in write mode.
+* 9bit-BRAM-address is incremented on each clock cycle.
+* Input status of 32 data channels used as BRAM input
+
