@@ -1,4 +1,4 @@
-This page will explain the implementation of the most important elements of the jTDC.
+This page will give details about the implementation of the most important elements of the jTDC.
 
 # BRAM recorder
 
@@ -6,10 +6,18 @@ This page will explain the implementation of the most important elements of the 
 
 The central element of the jTDC is the BRAM recorder. Since most FPGAs feature lots of on-chip-memory (BRAM), the input status of each data channel (hit or no hit) is directly stored in the BRAM without doing any buffering, filtering or sorting. 
 
-On Xilinx Spartan6, a single BRAM can be configured as 32x512, which provides storage for 512 32bit words (9 bit address space). Consider the following setup: 
+On Xilinx Spartan6 FPGAs, a single BRAM can be configured as 32x512, which provides storage for 512 32bit words (9 bit address space). Consider the following setup: 
 
-* BRAM is driven by a 200MHz clock and always in write mode.
-* 9bit-BRAM-address is incremented on each clock cycle.
-* Input status of 32 data channels used as BRAM input
+* BRAM is driven by a 200MHz clock and is always in write mode.
+* 9bit-BRAM-address is incremented on each clock cycle (looping after 512 cycles).
+* Input status of 32 data channels are used as BRAM inputs.
 
 This setup allows to reconstruct the input status of all 32 channels for the last 2500 ns (up to) without missing a hit, if two hits are not within 5ns (double pulse resolution).
+
+# Trigger channel
+
+A dedicated trigger channel is used to stop the recording. 
+
+<img align="right" src="https://raw.githubusercontent.com/jobisoft/jTDC/master/documentation/simple_tdc.png">
+
+A busy flag indicates, wether the tdc is recording or waiting for readout, which is done by sending a "readnext" command via VME, to decrement the 9bit-BRAM-address.
