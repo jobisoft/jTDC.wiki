@@ -1,4 +1,4 @@
-This page will give details about the most important parts and concepts of the jTDC.
+This page provides details about the most important elements and concepts of the jTDC.
 
 # BRAM recorder
 
