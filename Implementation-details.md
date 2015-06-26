@@ -2,7 +2,7 @@ This page will give details about the most important parts and concepts of the j
 
 # BRAM recorder
 
-<img align="right" src="https://raw.githubusercontent.com/jobisoft/jTDC/master/documentation/basic_recorder.png">
+<img align="right" src="https://raw.githubusercontent.com/jobisoft/jTDC/master/documentation/BRAM_recorder.png">
 
 The central element of the jTDC is the BRAM recorder. Since most FPGAs feature lots of on-chip-memory (BRAM), the input status of each data channel (hit or no hit) is directly stored in the BRAM without doing any buffering, filtering or sorting. 
 
@@ -28,12 +28,22 @@ During readout, this kind of tdc is not recording any data and is ignoring trigg
 
 ...
 
+<img align="right" src="https://raw.githubusercontent.com/jobisoft/jTDC/master/documentation/high_resolution_TDC.png">
+
+...
+
 # Double page memory
 
 The tdc should continue to record data during readout. This is achieved by using two independent memory areas: On trigger, the recording is not stopped but simply continued in the second memory page. Until the first memory page has been readout, trigger inputs are ignored. 
+
+<img align="right" src="https://raw.githubusercontent.com/jobisoft/jTDC/master/documentation/doublepage_TDC.png">
 
 ...
 
 # Serializer
 
+...
+<img align="right" src="https://raw.githubusercontent.com/jobisoft/jTDC/master/documentation/serializer.png">
+...
+<img align="right" src="https://raw.githubusercontent.com/jobisoft/jTDC/master/documentation/jTDC.png">
 ...
