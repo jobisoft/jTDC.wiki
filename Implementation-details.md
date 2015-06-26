@@ -24,26 +24,31 @@ A busy flag indicates, whether the tdc is recording or waiting for readout. The 
 
 During readout, this kind of tdc is not recording any data and is ignoring trigger inputs.
 
-# High resolution sampling & encoding
-
-...
-
-<img align="right" src="https://raw.githubusercontent.com/jobisoft/jTDC/master/documentation/high_resolution_TDC.png">
-
-...
-
 # Double page memory
 
 The tdc should continue to record data during readout. This is achieved by using two independent memory areas: On trigger, the recording is not stopped but simply continued in the second memory page. Until the first memory page has been readout, trigger inputs are ignored. 
 
-<img align="right" src="https://raw.githubusercontent.com/jobisoft/jTDC/master/documentation/doublepage_TDC.png">
+<img align="center" src="https://raw.githubusercontent.com/jobisoft/jTDC/master/documentation/doublepage_TDC.png">
 
 ...
+
+# High resolution sampling & encoding
+
+...
+
+<img align="center" src="https://raw.githubusercontent.com/jobisoft/jTDC/master/documentation/high_resolution_TDC.png">
+
+...
+
 
 # Serializer
 
 ...
-<img align="right" src="https://raw.githubusercontent.com/jobisoft/jTDC/master/documentation/serializer.png">
+
+<img align="center" src="https://raw.githubusercontent.com/jobisoft/jTDC/master/documentation/serializer.png">
+
 ...
-<img align="right" src="https://raw.githubusercontent.com/jobisoft/jTDC/master/documentation/jTDC.png">
+
+<img align="center" src="https://raw.githubusercontent.com/jobisoft/jTDC/master/documentation/jTDC.png">
+
 ...
