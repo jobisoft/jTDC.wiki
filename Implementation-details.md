@@ -26,7 +26,7 @@ During readout, this kind of tdc is not recording any data and is ignoring trigg
 
 # Double page memory
 
-The tdc should continue to record data during readout. This is achieved by using two independent memory areas. On a trigger input, the recording is not stopped but simply continued in a second memory page by flipping the page bit: The page bit is used as the 9th bit of the BRAM read address and the inverted page bit is used as the 9th bit of the BRAM write address. 
+The tdc should continue to record data during readout. This is achieved by using two independent memory areas. On a trigger input, the recording is not stopped but simply continued in a second memory page by flipping the page bit: The page bit is used as the 9th bit of the BRAM-read-address and the inverted page bit is used as the 9th bit of the BRAM-write-address. 
 
 <img align="center" src="https://raw.githubusercontent.com/jobisoft/jTDC/master/documentation/doublepage_TDC.png">
 
@@ -45,10 +45,10 @@ By flipping the page bit, the former write-to-page becomes the read-from-page. T
 
 ...
 
-<img align="center" src="https://raw.githubusercontent.com/jobisoft/jTDC/master/documentation/serializer.png">
+<img align="center" src="https://raw.githubusercontent.com/jobisoft/jTDC/master/documentation/jTDC.png">
 
 ...
 
-<img align="center" src="https://raw.githubusercontent.com/jobisoft/jTDC/master/documentation/jTDC.png">
+<img align="center" src="https://raw.githubusercontent.com/jobisoft/jTDC/master/documentation/serializer.png">
 
 ...
