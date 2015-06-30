@@ -52,7 +52,7 @@ The 7bit information from the encoder is transferred to the 200Mhz clock domain 
 <img src="https://raw.githubusercontent.com/jobisoft/jTDC/master/documentation/high_resolution_TDC.png">
 </p>
 
-So besides the single hit bit (hit or no hit) for each input channel, the jTDC also stores the high resolution time information (8 bit) for each channel into the BRAM. 
+So besides the single hit bit (hit or no hit) for each input channel, the jTDC also stores the high resolution time information (8 bit) for each channel into the BRAM. So the jTDC needs lots of BRAM, but there usually is plenty (17% used BRAM on Xilinx XC6SLX150).
 
 # Serializer
 
