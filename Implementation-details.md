@@ -18,7 +18,9 @@ This setup allows to reconstruct the input status of all 32 channels for the las
 
 A dedicated trigger channel is used to stop the recording. 
 
-<img align="center" src="https://raw.githubusercontent.com/jobisoft/jTDC/master/documentation/simple_tdc.png">
+<p align="center">
+<img src="https://raw.githubusercontent.com/jobisoft/jTDC/master/documentation/simple_tdc.png">
+</p>
 
 A busy flag indicates, whether the tdc is recording or waiting for readout. The readout is controlled by sending "readnext" commands via VME, to decrement the 9bit-BRAM-address. The currently addressed memory cell can be read via VME. After all data has been read by rewinding the BRAM, a "restart" command is issued and the tdc switches back to recording mode.
 
@@ -28,7 +30,9 @@ During readout, this kind of tdc is not recording any data and is ignoring trigg
 
 The tdc should continue to record data during readout. This is achieved by using two independent memory areas. On a trigger input, the recording is not stopped but simply continued in a second memory page by flipping the page bit: The page bit is used as the 9th bit of the BRAM-read-address and the inverted page bit is used as the 9th bit of the BRAM-write-address. 
 
-<img align="center" src="https://raw.githubusercontent.com/jobisoft/jTDC/master/documentation/doublepage_TDC.png">
+<p align="center">
+<img src="https://raw.githubusercontent.com/jobisoft/jTDC/master/documentation/doublepage_TDC.png">
+</p>
 
 By flipping the page bit, the former write-to-page becomes the read-from-page. To prevent further page flipping until the read-from-page has been readout completely, the page bit is locked until a "restart" command is send. So trigger inputs during readout will be ignored.
 
@@ -36,13 +40,17 @@ By flipping the page bit, the former write-to-page becomes the read-from-page. T
 
 To obtain a resolution higher than the 5ns from sampling with the system clock, the jTDC implements the tapped-delay-line method using carry chains.
 
-<img align="center" src="https://raw.githubusercontent.com/jobisoft/jTDC/master/documentation/TDL.png">
+<p align="center">
+<img src="https://raw.githubusercontent.com/jobisoft/jTDC/master/documentation/TDL.png">
+</p>
 
 To reduce the length of the carry chain, it is driven by 400Mhz instead of 200Mhz and its 84 steps cover a bit more than 2.5ns. The 84 bits wide high resolution pattern received from the carry chain sampler is encoded into 7 bits, representing the position of the leading edge of the signal inside the chain. This implies, that only one leading edge within 2.5ns can be recorded (the first one).
 
 The 7bit information from the encoder is transferred to the 200Mhz clock domain and the relation to the 400Mhz clock is stored in an additional 8th bit. If there are two hits within one 200Mhz clock cycle, only the first one survives, so the double pulse resolution is 5ns.
 
-<img align="center" src="https://raw.githubusercontent.com/jobisoft/jTDC/master/documentation/high_resolution_TDC.png">
+<p align="center">
+<img src="https://raw.githubusercontent.com/jobisoft/jTDC/master/documentation/high_resolution_TDC.png">
+</p>
 
 ...
 
@@ -51,10 +59,14 @@ The 7bit information from the encoder is transferred to the 200Mhz clock domain 
 
 ...
 
-<img align="center" src="https://raw.githubusercontent.com/jobisoft/jTDC/master/documentation/jTDC.png">
+<p align="center">
+<img src="https://raw.githubusercontent.com/jobisoft/jTDC/master/documentation/jTDC.png">
+</p>
 
 ...
 
-<img align="center" src="https://raw.githubusercontent.com/jobisoft/jTDC/master/documentation/serializer.png">
+<p align="center">
+<img src="https://raw.githubusercontent.com/jobisoft/jTDC/master/documentation/serializer.png">
+</p>
 
 ...
