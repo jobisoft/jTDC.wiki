@@ -12,7 +12,8 @@ One of the example implementation of the jTDC is designed for the VFB6 board fro
 
 All registers are 32bit registers and you must read/write all 32bits, even if you want to change/set/get only a specific bit. Some registers are so called toggle registers, they toggle back to 0x00000000 after one clock cycle and are used to trigger events (for example resets). The read value from such a toggle register has mostly a completely different source (for example status information) and has nothing to do with the toggle state of the register.
 
-### Config Register A @ 0xbase0020
+
+## Config Register A @ 0xbase0020
 <TABLE CELLPADDING=3 ALIGN="CENTER" >
 <TR><TD ALIGN="RIGHT" width="150"><b>bits</b></TD><TD ALIGN="LEFT"><b>config value</b></TD></TR>
 <TR><TD ALIGN="RIGHT">4-0</TD><TD ALIGN="LEFT">Set GeoID of the module. This ID is written into the header data of each event.</TD></TR>
@@ -25,7 +26,7 @@ All registers are 32bit registers and you must read/write all 32bits, even if yo
 This is a configuration register, you can readback the current values at any given time. 
 
 
-### Config Register B @ 0xbase0028
+## Config Register B @ 0xbase0028
 
 <TABLE CELLPADDING=3 ALIGN="CENTER">
 <TR><TD ALIGN="RIGHT" width="150"><b>bits</b></TD><TD ALIGN="LEFT"><b>config value</b></TD></TR>
@@ -39,8 +40,10 @@ This is a configuration register, you can readback the current values at any giv
 <TR><TD ALIGN="RIGHT">30</TD><TD ALIGN="LEFT">disable external latch (scalers will not be latched by the trigger input)</TD></TR>
 </TABLE>
 
+This is a configuration register, you can readback the current values at any given time.
 
-### Trigger Register @ 0xbase0024
+
+## Trigger Register @ 0xbase0024
 
 <TABLE CELLPADDING=3 ALIGN="CENTER">
 <TR><TD ALIGN="RIGHT" width="150"><b>bit</b></TD><TD ALIGN="LEFT"><b>toggle actions</b></TD></TR>
@@ -61,7 +64,7 @@ This is a toggle register, the readback value of this register contains the foll
 </TABLE>
 
 
-### Enable Registers
+## Enable Registers
 
 <TABLE CELLPADDING=3 ALIGN="CENTER">
 <TR><TD ALIGN="RIGHT" width="150"><b>address</b></TD><TD ALIGN="LEFT"><b>32bit bitmask to enable/disable channels</b></TD></TR>
@@ -70,8 +73,10 @@ This is a toggle register, the readback value of this register contains the foll
 <TR><TD ALIGN="RIGHT">0xbase2008</TD><TD ALIGN="LEFT">LVDS input channels 96 - 65</TD></TR>
 </TABLE>
 
+This is a configuration register, you can readback the current values at any given time.
 
-### Scaler Readout Registers
+
+## Scaler Readout Registers
 
 <b>CAUTION!</b> The scalers cannot be addressed directly! First read the clock counter and then read register 0x4000 98 times to get the 98 scaler values. For convenience, the addressbus is masked for register 0x4000, so one could also consecutively read address 0x4000 to 0x409B.
 
