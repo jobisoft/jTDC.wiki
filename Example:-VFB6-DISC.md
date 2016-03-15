@@ -1,12 +1,14 @@
-One of the example implementation of the jTDC is designed for the VFB6 board from ELB using 3 LVDS input mezzanine cards. It's inputs and outputs are mapped as follows: 
+One of the example implementation of the jTDC is designed for the VFB6 board from ELB using 3 DISCRIMINATER mezzanine cards. It's inputs and outputs are mapped as follows: 
 
-* MEZA: LVDS input channel 01-32
-* MEZB: LVDS input channel 33-64
-* MEZC: LVDS input channel 65-96
+* MEZA: analog input channel 01-16
+* MEZB: analog input channel 17-32
+* MEZC: analog input channel 33-48
 * NIM[0]: Channel 0 input (trigger and busy) input (frontpanel, left NIM socket) 
 * NIM[1]: Trigger A output (frontpanel, right NIM socket) 
-* NIM[2]: Channel 97 input (backpanel, left NIM socket) 
+* NIM[2]: Channel 49 input (backpanel, left NIM socket) 
 * NIM[3]: Trigger B output (backpanel, right NIM socket) 
+
+The FPGA only sees the discriminated time-over-threshold signals and samples _BOTH_ edges. The trailing edges of input channels 01-48 are stored as tdc channels 51-98.
 
 ## VME config and readout register
 
@@ -19,7 +21,7 @@ All registers are 32bit registers and you must read/write all 32bits, even if yo
 <TR><TD ALIGN="RIGHT">4-0</TD><TD ALIGN="LEFT">Set GeoID of the module. This ID is written into the header data of each event.</TD></TR>
 <TR><TD ALIGN="RIGHT">5</TD><TD ALIGN="LEFT">Set to 1 to enable dutycycle count mode (check input state each clk cycle and count if state is high)</TD></TR>
 <TR><TD ALIGN="RIGHT">6</TD><TD ALIGN="LEFT">Set to 1 to invert all inputs</TD></TR>
-<TR><TD ALIGN="RIGHT">7</TD><TD ALIGN="LEFT">Set to 1 to use LVDS_A_IN[0] instead of NIM[0] as trigger input</TD></TR>
+<TR><TD ALIGN="RIGHT">7</TD><TD ALIGN="LEFT">Set to 1 to use DISC_A_IN[0] instead of NIM[0] as trigger input</TD></TR>
 <TR><TD ALIGN="RIGHT">15-8</TD><TD ALIGN="LEFT">Set maximum trigger window size to (N*5)<i> ns</i> (max 1250<i> ns</i>)</TD></TR>
 </TABLE>
 
@@ -35,8 +37,8 @@ This is a configuration register, you can readback the current values at any giv
 <TR><TD ALIGN="RIGHT">15-11</TD><TD ALIGN="LEFT">busyextend (0-155<i> ns</i> in steps of 5<i> ns</i>, must not be larger than length of busy)</TD></TR>
 <TR><TD ALIGN="RIGHT">19-16</TD><TD ALIGN="LEFT">high time (length) setting for trigger output: (5*N + 10)<i> ns</i></TD></TR>
 <TR><TD ALIGN="RIGHT">23-20</TD><TD ALIGN="LEFT">dead time setting for trigger output: (5*N + 10)<i> ns</i></TD></TR>
-<TR><TD ALIGN="RIGHT">26-24</TD><TD ALIGN="LEFT">3bit mask for trigger output NIM[1] to select OR of LVDS_C, LVDS_B and/or LVDS_A (0x7 will put the logical OR of all LVDS inputs on NIM[1], 0x2 just those of LVDS_B)</TD></TR>
-<TR><TD ALIGN="RIGHT">29-27</TD><TD ALIGN="LEFT">3bit mask for trigger output NIM[3] to select OR of LVDS_C, LVDS_B and/or LVDS_A (0x7 will put the logical OR of all LVDS inputs on NIM[3], 0x2 just those of LVDS_B)</TD></TR>
+<TR><TD ALIGN="RIGHT">26-24</TD><TD ALIGN="LEFT">3bit mask for trigger output NIM[1] to select OR of DISC_C, DISC_B and/or DISC_A (0x7 will put the logical OR of all DISC inputs on NIM[1], 0x2 just those of DISC_B)</TD></TR>
+<TR><TD ALIGN="RIGHT">29-27</TD><TD ALIGN="LEFT">3bit mask for trigger output NIM[3] to select OR of DISC_C, DISC_B and/or DISC_A (0x7 will put the logical OR of all DISC inputs on NIM[3], 0x2 just those of DISC_B)</TD></TR>
 <TR><TD ALIGN="RIGHT">30</TD><TD ALIGN="LEFT">disable external latch (scalers will not be latched by the trigger input)</TD></TR>
 </TABLE>
 
@@ -67,10 +69,10 @@ This is a toggle register, the readback value of this register contains the foll
 ## Enable Registers
 
 <TABLE CELLPADDING=3 ALIGN="CENTER">
-<TR><TD ALIGN="RIGHT" width="150"><b>address</b></TD><TD ALIGN="LEFT"><b>32bit bitmask to enable/disable channels</b></TD></TR>
-<TR><TD ALIGN="RIGHT">0xbase2000</TD><TD ALIGN="LEFT">LVDS input channels 32 - 01</TD></TR>
-<TR><TD ALIGN="RIGHT">0xbase2004</TD><TD ALIGN="LEFT">LVDS input channels 64 - 33</TD></TR>
-<TR><TD ALIGN="RIGHT">0xbase2008</TD><TD ALIGN="LEFT">LVDS input channels 96 - 65</TD></TR>
+<TR><TD ALIGN="RIGHT" width="150"><b>address</b></TD><TD ALIGN="LEFT"><b>16bit bitmask to enable/disable channels (highest 16bit of 32bit registers are not used)</b></TD></TR>
+<TR><TD ALIGN="RIGHT">0xbase2000</TD><TD ALIGN="LEFT">DISC input channels 16 - 01</TD></TR>
+<TR><TD ALIGN="RIGHT">0xbase2004</TD><TD ALIGN="LEFT">DISC input channels 32 - 17</TD></TR>
+<TR><TD ALIGN="RIGHT">0xbase2008</TD><TD ALIGN="LEFT">LVDS input channels 48 - 33</TD></TR>
 </TABLE>
 
 This is a configuration register, you can readback the current values at any given time.
