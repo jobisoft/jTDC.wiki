@@ -14,7 +14,6 @@ One of the example implementation of the jTDC is designed for the VFB6 board fro
 
 All registers are 32bit registers and you must read/write all 32bits, even if you want to change/set/get only a specific bit. Some registers are so called toggle registers, they toggle back to 0x00000000 after one clock cycle and are used to trigger events (for example resets). The read value from such a toggle register has mostly a completely different source (for example status information) and has nothing to do with the toggle state of the register.
 
-
 <h2>Config Register A @ 0xbase0020</h2>
 
 <TABLE CELLPADDING="3">
@@ -27,7 +26,6 @@ All registers are 32bit registers and you must read/write all 32bits, even if yo
 </TABLE>
 
 This is a configuration register, you can readback the current values at any given time. 
-
 
 <h2>Config Register B @ 0xbase0028</h2>
 
@@ -44,7 +42,6 @@ This is a configuration register, you can readback the current values at any giv
 </TABLE>
 
 This is a configuration register, you can readback the current values at any given time.
-
 
 <h2>Trigger Register @ 0xbase0024</h2>
 
@@ -66,7 +63,6 @@ This is a toggle register, the readback value of this register contains the foll
 <TR><TD ALIGN="RIGHT">31-24</TD><TD ALIGN="LEFT">number of tdc channels </TD></TR>
 </TABLE>
 
-
 <h2>Enable Registers</h2>
 
 <TABLE CELLPADDING="3">
@@ -77,7 +73,6 @@ This is a toggle register, the readback value of this register contains the foll
 </TABLE>
 
 This is a configuration register, you can readback the current values at any given time.
-
 
 <h2>Scaler Readout Registers</h2>
 
