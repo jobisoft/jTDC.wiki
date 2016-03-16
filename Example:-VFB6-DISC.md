@@ -83,10 +83,10 @@ This is a configuration register, you can readback the current values at any giv
 
 <h2>Scaler Readout Registers</h2>
 
-<b>CAUTION!</b> The scalers cannot be addressed directly! First read the clock counter and then read register 0x4000 98 times to get the 98 scaler values. For convenience, the addressbus is masked for register 0x4000, so one could also consecutively read address 0x4000 to 0x409B.
+<b>CAUTION!</b> The scalers cannot be addressed directly! First read the clock counter and then read register 0xbase4000 98 times to get the 98 scaler values. For convenience, the addressbus is masked for register 0xbase4000, so one could also consecutively read address 0xbase4000 to 0xbase409B.
 
 <TABLE CELLPADDING="3">
-<TR><TD ALIGN="LEFT" width="150"><b>address</b></TD><TD ALIGN="LEFT"><b>value in read-only register</b></TD></TR>
-<TR><TD ALIGN="LEFT">0x0044</TD><TD ALIGN="LEFT">clock counter (a read request sets the current readout scaler to channel 0)</TD></TR>
-<TR><TD ALIGN="LEFT">0x4000</TD><TD ALIGN="LEFT">scaler value of the current readout scaler (auto incrementation of the current readout scaler)</TD></TR>
+<TR><TD ALIGN="RIGHT" width="150"><b>address</b></TD><TD ALIGN="LEFT"><b>value in read-only register</b></TD></TR>
+<TR><TD ALIGN="RIGHT">0xbase0044</TD><TD ALIGN="LEFT">clock counter (a read request sets the current readout scaler to channel 0)</TD></TR>
+<TR><TD ALIGN="RIGHT">0xbase4000</TD><TD ALIGN="LEFT">scaler value of the current readout scaler (auto incrementation of the current readout scaler)</TD></TR>
 </TABLE>
