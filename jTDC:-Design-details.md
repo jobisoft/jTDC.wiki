@@ -56,7 +56,7 @@ So besides the single hit bit (hit or no hit) for each input channel, the jTDC a
 
 # Serializer
 
-The serializer automates the read-out process. As soon as it recognizes the busy state of the tdc (that means a page is waiting for readout), it rewinds the page and extracts all hits and pushes the data into a FIFO. At the same time, the serializer generates some additional information for each event, stored in header and trailer words written to the FIFO alongside the hit data.
+The serializer automates the read-out process. As soon as it recognizes the busy state of the tdc (that means a page is waiting for read-out), it rewinds the page and extracts all hits and pushes the data into a FIFO. At the same time, the serializer generates some additional information for each event, stored in header and trailer words written to the FIFO alongside the hit data.
 
 <p align="center">
 <img src="https://raw.githubusercontent.com/jobisoft/jTDC/master/documentation/img_implementation/jTDC.png">
@@ -68,6 +68,6 @@ After the page has been read-out, the serializer issues the restart command, so 
 <img src="https://raw.githubusercontent.com/jobisoft/jTDC/master/documentation/img_implementation/serializer.png">
 </p>
 
-The serializer got its name, because it actually has to serialize the parallel BRAM data. The data chunk it gets from the BRAM recorder after issuing a readnext command contains the input condition of ALL input channels at a certain time. Most channels are probably empty and the serializer has to find the ones which contain a hit.
+The serializer got its name, because it actually has to serialize the parallel BRAM data. The data chunk it gets from the BRAM recorder after issuing a readnext command contains the input condition of ALL input channels at a certain time. Most channels are probably empty and the serializer has to find the ones which contain a hit and has to push them into the data FIFO (one FIFO entry per hit).
 
-In order to get this done fast, the channels are pre-processed in groups of 16 and in each group sorts the channels which contain hits to the top. The serializer queries each group and jumps to the next if done. By doing so, the serializer needs only 8 clk cycles to process a BRAM chunk containing just a single hit.
+In order to get this done fast, the channels are pre-processed in groups of 16 and each group sorts the channels which contain hits to the top. The serializer queries each group and jumps to the next if done. By doing so, the serializer needs only 8 clk cycles to process a BRAM chunk containing just a single hit.
