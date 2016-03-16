@@ -68,4 +68,6 @@ After the page has been read-out, the serializer issues the restart command, so 
 <img src="https://raw.githubusercontent.com/jobisoft/jTDC/master/documentation/img_implementation/serializer.png">
 </p>
 
-...
+The serializer got its name, because it actually has to serialize the parallel BRAM data. The data chunk it gets from the BRAM recorder after issuing a readnext command contains the input condition of ALL input channels at a certain time. Most channels are probably empty and the serializer has to find the ones which contain a hit.
+
+In order to get this done fast, the channels are pre-processed in groups of 16 and in each group sorts the channels which contain hits to the top. The serializer queries each group and jumps to the next if done. By doing so, the serializer needs only 8 clk cycles to process a BRAM chunk containing just a single hit.
