@@ -1,6 +1,6 @@
 This page provides details about the most important elements and concepts of the jTDC.
 
-# BRAM recorder
+<h2>BRAM recorder</h2>
 
 <img align="right" src="https://raw.githubusercontent.com/wiki/jobisoft/jTDC/img_implementation/BRAM_recorder.png">
 
@@ -8,13 +8,15 @@ The central element of the jTDC is the BRAM recorder. Since most FPGAs feature l
 
 On Xilinx Spartan6 FPGAs, a single BRAM can be configured as 32x512, which provides storage for 512 32bit words (9 bit address space). Consider the following setup: 
 
-* BRAM is driven by a 200MHz clock and is always in write mode.
-* 9bit-BRAM-address is incremented on each clock cycle (looping after 512 cycles).
-* Input status of 32 data channels are used as BRAM inputs.
+<ul>
+<li>BRAM is driven by a 200MHz clock and is always in write mode.</li>
+<li>9bit-BRAM-address is incremented on each clock cycle (looping after 512 cycles).</li>
+<li>Input status of 32 data channels are used as BRAM inputs.</li>
+</ul>
 
 This setup allows to reconstruct the input status of all 32 channels for the last 2500 ns (after the BRAM looped once). Since the input status of each channel is refreshed every 5ns, the BRAM recorder has a double pulse resolution of 5ns (if two hits are within 5ns, only one of them will be recorded).
 
-# Trigger channel
+<h2>Trigger channel</h2>
 
 A dedicated trigger channel is used to stop the recording. 
 
@@ -26,7 +28,7 @@ A busy flag indicates, whether the tdc is recording or waiting for readout. The 
 
 During readout, this kind of tdc is not recording any data and is ignoring trigger inputs.
 
-# Double page memory
+<h2>Double page memory</h2>
 
 The tdc should continue to record data during readout. This is achieved by using two independent memory areas. On a trigger input, the recording is not stopped but simply continued in a second memory page by flipping the page bit: The page bit is used as the 9th bit of the BRAM-read-address and the inverted page bit is used as the 9th bit of the BRAM-write-address. 
 
@@ -36,7 +38,7 @@ The tdc should continue to record data during readout. This is achieved by using
 
 By flipping the page bit, the former write-to-page becomes the read-from-page. To prevent further page flipping until the read-from-page has been readout completely, the page bit is locked until a "restart" command is send. So trigger inputs during readout will be ignored.
 
-# High resolution sampling & encoding
+<h2>High resolution sampling & encoding</h2>
 
 To obtain a resolution higher than the 5ns from sampling with the system clock, the jTDC implements the tapped-delay-line method using carry chains.
 
@@ -54,7 +56,7 @@ The 7bit information from the encoder is transferred to the 200Mhz clock domain 
 
 So besides the single hit bit (hit or no hit) for each input channel, the jTDC also stores the high resolution time information (8 bit) for each channel into the BRAM. So the jTDC needs lots of BRAM, but there usually is plenty (17% used BRAM on Xilinx XC6SLX150).
 
-# Serializer
+<h2>Serializer</h2>
 
 The serializer automates the read-out process. As soon as it recognizes the busy state of the tdc (that means a page is waiting for read-out), it rewinds the page and extracts all hits and pushes the data into a FIFO. At the same time, the serializer generates some additional information for each event, stored in header and trailer words written to the FIFO alongside the hit data.
 
