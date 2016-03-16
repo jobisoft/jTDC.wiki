@@ -1,8 +1,10 @@
 At current, there are only two example implementations for the VFB6 FPGA board <a href="http://www.elbonn.de/cms/downloader.php?filename=ELB-VME-VFB6-Product-Description.pdf">(&#8599;)</a> manufactured by ELB <a href="http://www.elbonn.de/cms/item.php?theme=contact&language=en">(&#8599;)</a> with two different input cards configuration. I will include any other working implementation for other FPGA boards, if provided.
 
 The VFB6 board has the following I/O:
-* 3 mezzanine input/output card connectors
-* 4 NIM connectors, each configurable as input or output
+<ul>
+<li>3 mezzanine input/output card connectors</li>
+<li>4 NIM connectors, each configurable as input or output</li>
+</ul>
 
 The first VFB6 implementation (a.k.a. <a href="https://github.com/jobisoft/jTDC/wiki/Example:-VFB6-LVDS">VFB6-LVDS Version</a>) is designed for using LVDS INPUT cards (32 LVDS inputs per mezzanine, thus 96 channel in total), the second VFB6 implementation (a.k.a. <a href="https://github.com/jobisoft/jTDC/wiki/Example:-VFB6-DISC">VFB6-DISC Version</a>) is designed for the DISCRIMINATOR INPUT cards (16 analog inputs per mezzanine, thus 48 channels in total). The discriminators operate independent from the FPGA, it only receives the discriminated time-over-treshold (ToT) signal. The DISC version is recording both edges of the discriminated signal, to be able to extract the ToT information from the data.
 
