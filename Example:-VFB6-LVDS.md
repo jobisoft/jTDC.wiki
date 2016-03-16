@@ -1,19 +1,22 @@
 One of the example implementation of the jTDC is designed for the VFB6 board from ELB using 3 LVDS input mezzanine cards. It's inputs and outputs are mapped as follows: 
 
-* MEZA: LVDS input channel 01-32
-* MEZB: LVDS input channel 33-64
-* MEZC: LVDS input channel 65-96
-* NIM[0]: Channel 0 input (trigger and busy) input (frontpanel, left NIM socket) 
-* NIM[1]: Trigger A output (frontpanel, right NIM socket) 
-* NIM[2]: Channel 97 input (backpanel, left NIM socket) 
-* NIM[3]: Trigger B output (backpanel, right NIM socket) 
+<ul>
+<li>MEZA: LVDS input channel 01-32</li>
+<li>MEZB: LVDS input channel 33-64</li>
+<li>MEZC: LVDS input channel 65-96</li>
+<li>NIM[0]: Channel 0 input (trigger and busy) input (frontpanel, left NIM socket)</li>
+<li>NIM[1]: Trigger A output (frontpanel, right NIM socket)</li>
+<li>NIM[2]: Channel 97 input (backpanel, left NIM socket)</li>
+<li>NIM[3]: Trigger B output (backpanel, right NIM socket)</li>
+</ul>
 
-## VME config and readout register
+<h2>VME config and readout register</h2>
 
 All registers are 32bit registers and you must read/write all 32bits, even if you want to change/set/get only a specific bit. Some registers are so called toggle registers, they toggle back to 0x00000000 after one clock cycle and are used to trigger events (for example resets). The read value from such a toggle register has mostly a completely different source (for example status information) and has nothing to do with the toggle state of the register.
 
 
-## Config Register A @ 0xbase0020
+<h2>Config Register A @ 0xbase0020</h2>
+
 <TABLE CELLPADDING=3 ALIGN="CENTER" >
 <TR><TD ALIGN="RIGHT" width="150"><b>bits</b></TD><TD ALIGN="LEFT"><b>config value</b></TD></TR>
 <TR><TD ALIGN="RIGHT">4-0</TD><TD ALIGN="LEFT">Set GeoID of the module. This ID is written into the header data of each event.</TD></TR>
@@ -26,7 +29,7 @@ All registers are 32bit registers and you must read/write all 32bits, even if yo
 This is a configuration register, you can readback the current values at any given time. 
 
 
-## Config Register B @ 0xbase0028
+<h2>Config Register B @ 0xbase0028</h2>
 
 <TABLE CELLPADDING=3 ALIGN="CENTER">
 <TR><TD ALIGN="RIGHT" width="150"><b>bits</b></TD><TD ALIGN="LEFT"><b>config value</b></TD></TR>
@@ -43,7 +46,7 @@ This is a configuration register, you can readback the current values at any giv
 This is a configuration register, you can readback the current values at any given time.
 
 
-## Trigger Register @ 0xbase0024
+<h2>Trigger Register @ 0xbase0024</h2>
 
 <TABLE CELLPADDING=3 ALIGN="CENTER">
 <TR><TD ALIGN="RIGHT" width="150"><b>bit</b></TD><TD ALIGN="LEFT"><b>toggle actions</b></TD></TR>
@@ -64,7 +67,7 @@ This is a toggle register, the readback value of this register contains the foll
 </TABLE>
 
 
-## Enable Registers
+<h2>Enable Registers</h2>
 
 <TABLE CELLPADDING=3 ALIGN="CENTER">
 <TR><TD ALIGN="RIGHT" width="150"><b>address</b></TD><TD ALIGN="LEFT"><b>32bit bitmask to enable/disable channels</b></TD></TR>
@@ -76,7 +79,7 @@ This is a toggle register, the readback value of this register contains the foll
 This is a configuration register, you can readback the current values at any given time.
 
 
-## Scaler Readout Registers
+<h2>Scaler Readout Registers</h2>
 
 <b>CAUTION!</b> The scalers cannot be addressed directly! First read the clock counter and then read register 0x4000 98 times to get the 98 scaler values. For convenience, the addressbus is masked for register 0x4000, so one could also consecutively read address 0x4000 to 0x409B.
 
