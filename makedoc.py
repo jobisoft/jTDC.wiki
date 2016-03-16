@@ -1,0 +1,83 @@
+#!/usr/bin/python
+
+##############################################################################
+#                                                                            #
+# Copyright 2015, John Bieling                                               #
+#                                                                            ##                                                                            #
+# This program is free software; you can redistribute it and/or modify       #
+# it under the terms of the GNU General Public License as published by       #
+# the Free Software Foundation; either version 2 of the License, or          #
+# any later version.                                                         #
+#                                                                            #
+# This program is distributed in the hope that it will be useful,            #
+# but WITHOUT ANY WARRANTY; without even the implied warranty of             #
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the              #
+# GNU General Public License for more details.                               #
+#                                                                            #
+# You should have received a copy of the GNU General Public License          #
+# along with this program; if not, write to the Free Software                #
+# Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA #
+#                                                                            #
+##############################################################################
+
+import sys, string, os, time
+
+def getFilesInDirectory(dir, FailOnError = True):
+    if os.path.exists(dir):
+        return next(os.walk(dir))[2]
+    elif not FailOnError:
+        return False
+    else:
+        print "Folder <"+dir +"> does not exist. Aborting."
+        sys.exit(0)
+
+def getTitleFromFilename(file):
+	base = os.path.splitext(file)[0]
+	if file == "Home.md":
+		return "Preface"
+	else:
+		return base.replace("-"," ")
+
+def includeFile(file):
+	html = list()
+	html.append("<h1>" + getTitleFromFilename(file) + "</h1>")
+	with open (file, "r") as myfile:
+    		html.append(myfile.read())
+	
+	return "\n".join(html)
+
+
+
+
+html = list()
+html.append("<html>")
+html.append("<head>")
+html.append("<title>jTDC Dokumentation</title>")
+html.append("\
+ <STYLE type='text/css'>\
+	@page {  size: A4; margin: 2cm; }\
+	@page :right { @bottom-right { content: counter(page);} }\
+	@page :left { @bottom-left { content: counter(page);} }\
+	html {font-family: Verdana,Geneva,sans-serif; font-size: 10pt} \
+	h1 {page-break-before: always;} \
+	.cover {margin-top:40%; text-align: right; font-weight:bold; font-size: 30pt;} \
+	.generated {font-weight:normal; font-size: 6pt;}\
+ </STYLE>")
+html.append("</head>")
+html.append("<body>")
+html.append("<div class='cover'>jTDC: Documentation<br><span class='generated'>generated " +  time.strftime("%d.%m.%Y") + "</span></div>")
+html.append(includeFile("Home.md"))
+
+# get markdown files
+files = sorted(getFilesInDirectory("."), key=lambda s: s.lower())
+
+#mv home to the top
+files.remove
+for file in files:
+    if file.endswith(".md") and not file == "Home.md":
+	html.append(includeFile(file))
+	
+
+html.append("</body></html>")
+
+print "\n".join(html)
