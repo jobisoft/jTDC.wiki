@@ -4,15 +4,17 @@ As a proof of concept, this repository not only contains the sources for the cor
 
 <h2>General features of the jTDC</h2>
 
-* Up to 100 TDC channels per board with 40ps average bin size (30ps RMS **).
-* All inputs can be inverted. 
-* Scalers (32bit @200MHz) for every input channel, which can also operate in duty cycle mode. 
-* Scalers support a lifetime-count-mode, if DAQ provides a busy signal
-* Maximum input rate without missing hits: 200MHz ** (valid for all inputs at the same time).
-* Minimum length of input signals: 3ns **
-* Double pulse resolution: 5ns **
-* Max hits per event stored in DATA-FIFO: 15.360, limiting the trigger window to 775ns at full rate on all channels (at lower rate limited by BRAM size to 1250ns). 
-* Readout during lifetime. 
-* 2 Trigger outputs available (logical OR of all input signals or subsets) 
+<ul>
+<li>Up to 100 TDC channels per board with 40ps average bin size (30ps RMS **).</li>
+<li>All inputs can be inverted.</li>
+<li>Scalers (32bit @200MHz) for every input channel, which can also operate in duty cycle mode.</li>
+<li>Scalers support a lifetime-count-mode, if DAQ provides a busy signal.</li>
+<li>Maximum input rate without missing hits: 200MHz ** (valid for all inputs at the same time).</li>
+<li>Minimum length of input signals: 3ns **</li>
+<li>Double pulse resolution: 5ns **</li>
+<li>Max hits per event stored in DATA-FIFO: 15.360, limiting the trigger window to 775ns at full rate on all channels (at lower rate limited by BRAM size to 1250ns).</li> 
+<li>Readout during lifetime.</li>
+<li>2 Trigger outputs available ** (logical OR of all input signals or subsets).</li> 
+</ul>
 
 ** These features are limited by the hardware (Xilinx Spartan 6) and cannot be easily improved. All other limits are limits by choice (only 17% of RAM resources used, so plenty of space for more channels/larger FIFOs).
