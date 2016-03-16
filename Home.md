@@ -1,6 +1,6 @@
-The jTDC is an FPGA based high resolution TDC implemented on Xilinx Spartan 6 and compatible FPGAs. It is used at the [BGO-OD experiment](https://bgo-od.physik.uni-bonn.de/) located at the [ELSA facility](http://www-elsa.physik.uni-bonn.de/index_en.html) in Bonn/Germany. The first prototype was developed on a Xilinx Virtex 5 FPGA for the COMPASS experiment located at CERN.
+The jTDC is an FPGA based high resolution TDC implemented on Xilinx Spartan 6 and compatible FPGAs. It is used at the BGO-OD experiment <a href="https://bgo-od.physik.uni-bonn.de/">(&#8599;)</a> located at the ELSA facility <a href="http://www-elsa.physik.uni-bonn.de/index_en.html">(&#8599;)</a> in Bonn/Germany. The first prototype was developed on a Xilinx Virtex 5 FPGA for the COMPASS experiment located at CERN.
 
-As a proof of concept, this repository not only contains the sources for the core modules of the jTDC, but also two complete example implementations for the [VFB6 FPGA board](http://www.elbonn.de/cms/downloader.php?filename=ELB-VME-VFB6-Product-Description.pdf) manufactured by [ELB](http://www.elbonn.de/cms/item.php?theme=contact&language=en). I will include any other working implementation for other FPGA boards, if provided.
+As a proof of concept, this repository not only contains the sources for the core modules of the jTDC, but also two complete example implementations for the VFB6 FPGA board <a href="http://www.elbonn.de/cms/downloader.php?filename=ELB-VME-VFB6-Product-Description.pdf">(&#8599;)</a> manufactured by ELB <a href="http://www.elbonn.de/cms/item.php?theme=contact&language=en">(&#8599;)</a>. I will include any other working implementation for other FPGA boards, if provided.
 
 ## General features of the jTDC
 
