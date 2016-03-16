@@ -2,7 +2,7 @@ The jTDC is an FPGA based high resolution TDC implemented on Xilinx Spartan 6 an
 
 As a proof of concept, this repository not only contains the sources for the core modules of the jTDC, but also two complete example implementations for the VFB6 FPGA board <a href="http://www.elbonn.de/cms/downloader.php?filename=ELB-VME-VFB6-Product-Description.pdf">(&#8599;)</a> manufactured by ELB <a href="http://www.elbonn.de/cms/item.php?theme=contact&language=en">(&#8599;)</a>. I will include any other working implementation for other FPGA boards, if provided.
 
-## General features of the jTDC
+<h2>General features of the jTDC</h2>
 
 * Up to 100 TDC channels per board with 40ps average bin size (30ps RMS **).
 * All inputs can be inverted. 
