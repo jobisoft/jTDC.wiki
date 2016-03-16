@@ -56,13 +56,13 @@ So besides the single hit bit (hit or no hit) for each input channel, the jTDC a
 
 # Serializer
 
-...
+The serializer automates the read-out process. As soon as it recognizes the busy state of the tdc (that means a page is waiting for readout), it rewinds the page and extracts all hits and pushes the data into a FIFO. At the same time, the serializer generates some additional information for each event, stored in header and trailer words written to the FIFO alongside the hit data.
 
 <p align="center">
 <img src="https://raw.githubusercontent.com/jobisoft/jTDC/master/documentation/img_implementation/jTDC.png">
 </p>
 
-...
+After the page has been read-out, the serializer issues the restart command, so the jTDC can process new triggers again. The serializier fills two different FIFOs: An event FIFO which contains an entry for each stored tdc event (containing an event number and the event size), and a data FIFO, which actually contains the data. If the serializer is not able to push any more data in the FIFOs, because they are full (not read out), it simply stops processing (thus not issuing any readnext or restart commands).
 
 <p align="center">
 <img src="https://raw.githubusercontent.com/jobisoft/jTDC/master/documentation/img_implementation/serializer.png">
