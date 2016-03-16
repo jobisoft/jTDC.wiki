@@ -1,4 +1,4 @@
-This page provides details about the most important elements and concepts of the jTDC.
+This section provides details about the most important elements and concepts of the jTDC.
 
 <h2>BRAM recorder</h2>
 
