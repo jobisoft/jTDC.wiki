@@ -20,7 +20,7 @@ As a proof of concept, this repository not only contains the sources for the cor
 ** These features are limited by the hardware (Xilinx Spartan 6) and cannot be easily improved. All other limits are limits by choice (only 17% of RAM resources used, so plenty of space for more channels/larger FIFOs).
 
 <!-- WIKIDOC DEFINITIONS
-Title: jTDC Documentation
+Title: jTDC: Documentation
 Header: Preface
 Filebasename: jtdc-documentation
 WIKIDOC DEFINITIONS -->
