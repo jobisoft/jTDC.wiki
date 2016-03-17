@@ -12,8 +12,15 @@ WIKIDOC CONFIG -->
 <head>
 <STYLE type='text/css'>
 	html { font-family: Verdana,Geneva,sans-serif; font-size: 10pt; }
-	h1  {page-break-before: always; }
-	img.ninetypercent { width:90%; }
+	h1 { page-break-before: always; }
+	h2 { margin-top: 20px; }
+	img.nr001 { width:30%; padding: 10px; }
+	img.nr002 { width:70%; }
+	img.nr003 { width:80%; }
+	img.nr004 { width:80%; }
+	img.nr005 { width:80%; }
+	img.nr006 { width:80%; }
+	img.nr007 { width:80%; }
 	.covertitle { padding-top: 40%; text-align: right; font-weight:bold; font-size: 30pt; }
 	.generated { font-weight:normal; font-size: 9pt; }
 </STYLE>
