@@ -26,11 +26,10 @@ Filebasename: jtdc-documentation
 WIKIDOC DEFINITIONS -->
 
 <!-- WIKIDOC STYLE
-	@page {  size: A4; margin: 2cm; }
-	@page :right { @bottom-right { content: counter(page);} }
-	@page :left { @bottom-left { content: counter(page);} }
-	html {font-family: Verdana,Geneva,sans-serif; font-size: 10pt}
-	h1 {page-break-before: always;}
-	.cover {margin-top:40%; text-align: right; font-weight:bold; font-size: 30pt;}
-	.generated {font-weight:normal; font-size: 6pt;}
+	@page { size: A4; margin: 2cm; }
+	@page :first { margin-top: 30%; }
+	html { font-family: Verdana,Geneva,sans-serif; font-size: 10pt; }
+	h1  {page-break-before: always; }
+	.cover { text-align: right; font-weight:bold; font-size: 30pt; }
+	.generated { font-weight:normal; font-size: 6pt; }
 WIKIDOC STYLE -->
