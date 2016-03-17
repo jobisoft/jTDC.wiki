@@ -1,11 +1,11 @@
 <!-- WIKIDOC CONFIG
-filename: jtdc-documentation.pdf
-page-size: A4
-page-margin-top: 2cm
-page-margin-left: 2cm
-page-margin-bottom: 2cm
-page-margin-right: 2cm
-WIKIDOC CONFIG  -->
+--filename jtdc-documentation.pdf
+--page-size A4
+--margin-top 2cm
+--margin-left 2cm
+--margin-bottom 2cm
+--margin-right 2cm
+WIKIDOC CONFIG -->
 
 <!-- WIKIDOC HEAD
 <html>
