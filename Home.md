@@ -22,6 +22,7 @@ As a proof of concept, this repository not only contains the sources for the cor
 <!-- WIKIDOC DEFINITIONS
 Title: jTDC Documentation
 Header: Preface
+Filebasename: jtdc-documentation
 WIKIDOC DEFINITIONS -->
 
 <!-- WIKIDOC STYLE
