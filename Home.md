@@ -13,8 +13,9 @@ WIKIDOC CONFIG -->
 <STYLE type='text/css'>
 	html { font-family: Verdana,Geneva,sans-serif; font-size: 10pt; }
 	h1  {page-break-before: always; }
+	img.ninetypercent { width:90%; }
 	.covertitle { padding-top: 40%; text-align: right; font-weight:bold; font-size: 30pt; }
-	.generated { font-weight:normal; font-size: 6pt; }
+	.generated { font-weight:normal; font-size: 9pt; }
 </STYLE>
 </head>
 <body>
