@@ -1,3 +1,31 @@
+<!-- WIKIDOC CONFIG
+filename: jtdc-documentation.pdf
+page-size: A4
+page-margin-top: 2cm
+page-margin-left: 2cm
+page-margin-bottom: 2cm
+page-margin-right: 2cm
+WIKIDOC CONFIG  -->
+
+<!-- WIKIDOC HEAD
+<html>
+<head>
+<STYLE type='text/css'>
+	html { font-family: Verdana,Geneva,sans-serif; font-size: 10pt; }
+	h1  {page-break-before: always; }
+	.covertitle { padding-top: 40%; text-align: right; font-weight:bold; font-size: 30pt; }
+	.generated { font-weight:normal; font-size: 6pt; }
+</STYLE>
+</head>
+<body>
+<div class='covertitle'>jTDC: Documentation<br><span class='generated'>generated from jTDC github wiki: ###_WIKIDOC_GENDATE_###</span></div>
+<h1>Preface</h1>
+WIKIDOC HEAD -->
+
+<!-- WIKIDOC FOOT
+</body></html>
+WIKIDOC FOOT -->
+
 The jTDC is an FPGA based high resolution TDC implemented on Xilinx Spartan 6 and compatible FPGAs. It is used at the BGO-OD experiment <a href="https://bgo-od.physik.uni-bonn.de/">(&#8599;)</a> located at the ELSA facility <a href="http://www-elsa.physik.uni-bonn.de/index_en.html">(&#8599;)</a> in Bonn/Germany. The first prototype was developed on a Xilinx Virtex 5 FPGA for the COMPASS experiment located at CERN.
 
 As a proof of concept, this repository not only contains the sources for the core modules of the jTDC, but also two complete example implementations for the VFB6 FPGA board <a href="http://www.elbonn.de/cms/downloader.php?filename=ELB-VME-VFB6-Product-Description.pdf">(&#8599;)</a> manufactured by ELB <a href="http://www.elbonn.de/cms/item.php?theme=contact&language=en">(&#8599;)</a>. I will include any other working implementation for other FPGA boards, if provided.
@@ -18,18 +46,3 @@ As a proof of concept, this repository not only contains the sources for the cor
 </ul>
 
 ** These features are limited by the hardware (Xilinx Spartan 6) and cannot be easily improved. All other limits are limits by choice (only 17% of RAM resources used, so plenty of space for more channels/larger FIFOs).
-
-<!-- WIKIDOC DEFINITIONS
-Title: jTDC: Documentation
-Header: Preface
-Filebasename: jtdc-documentation
-WIKIDOC DEFINITIONS -->
-
-<!-- WIKIDOC STYLE
-	@page { size: A4; margin: 2cm; }
-	@page :first { margin-top: 30%; }
-	html { font-family: Verdana,Geneva,sans-serif; font-size: 10pt; }
-	h1  {page-break-before: always; }
-	.cover { text-align: right; font-weight:bold; font-size: 30pt; }
-	.generated { font-weight:normal; font-size: 6pt; }
-WIKIDOC STYLE -->
