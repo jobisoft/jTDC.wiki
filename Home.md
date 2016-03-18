@@ -54,9 +54,9 @@ As a proof of concept, this repository not only contains the sources for the cor
 <ul>
 <li>Up to 100 TDC channels per board with 40ps average bin size (30ps RMS **).</li>
 <li>All inputs can be inverted.</li>
-<li>Scalers (32bit @200MHz) for every input channel, which can also operate in duty cycle mode.</li>
+<li>Scalers (32bit @200<i>MHz</i>) for every input channel, which can also operate in duty cycle mode.</li>
 <li>Scalers support a lifetime-count-mode, if DAQ provides a busy signal.</li>
-<li>Maximum input rate without missing hits: 200MHz ** (valid for all inputs at the same time).</li>
+<li>Maximum input rate without missing hits: 200<i>MHz</i> ** (valid for all inputs at the same time).</li>
 <li>Minimum length of input signals: 3ns **</li>
 <li>Double pulse resolution: 5ns **</li>
 <li>Max hits per event stored in DATA-FIFO: 15.360, limiting the trigger window to 775ns at full rate on all channels (at lower rate limited by BRAM size to 1250ns).</li> 
