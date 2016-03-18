@@ -31,8 +31,6 @@ Filling just the high resolution bin numbers of a larger set of tdc events into 
 
 <img src="https://raw.githubusercontent.com/wiki/jobisoft/jTDC/img_sampling/entries_per_bin.png">
 
-<b>If we assume that the input data is white noise and that we have enough statistics, this high resolution bin distribution can be used to calculate the individual with of each bin: Normalize the integral of this histogram to 5<i>ns</i>. This is the main working principle of the jTDC.</b>
-
 <p>Why are there two groups of filled bins? The coarse sampling is actually done at 400<i>MHz</i> and the result is transferred to the 200<i>MHz</i> system clock. The highest bit of the high resolution sampling information is simply the clock information (even/odd) of the 400<i>MHz</i> sampling clock with respect to the 200<i>MHz</i> system clock. Since both bin groups (0-78 and 128-206) are produced by the exact same tapped delay line inside the FPGA, they should have the same distribution.</p>
 
 This allows to re-interpret the combined hit information with a course clock sampling of 400<i>MHz</i>:
@@ -42,7 +40,11 @@ This allows to re-interpret the combined hit information with a course clock sam
 <tr><td align="center" colspan="3">400<i>MHz</i> clock sampling</td><td align="center" colspan="2">high resolution bin</td></tr>
 </table>
 
-This "merges" the two bin groups seen before and doubles the available statistics. If the above data is merged and normalized to 2.5<i>ns</i>, the following integrated nonliniarity plot can be created:
+This "merges" the two bin groups seen before and doubles the available statistics. 
+
+<p><b>If we assume that the input data is white noise and that we have enough statistics, the merged high resolution bin distribution can be used to calculate the individual with of each bin: Normalize the integral of the merged histogram to 2.5<i>ns</i>. This is the main working principle of the jTDC.</b></p>
+
+If the above data is merged and normalized to 2.5<i>ns</i>, the following integrated nonliniarity plot can be created:
 
 <img src="https://raw.githubusercontent.com/wiki/jobisoft/jTDC/img_sampling/width_per_bin.png">
 
