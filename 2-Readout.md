@@ -15,7 +15,7 @@ are as follows:
 </table>
 An event always starts with a HEADER1 word followed by a HEADER2 word and ends with a TRAILER word. If the TRAILER word is not 32bit aligned, a FILLER word is inserted before the TRAILER.
 
-<p>After the two header words the hits of this event are send. The HIT word contains the channel number and the high resolution sampling information - the offset between the 200<i>MHz</i> sampling clock and the signal - but not the number of clock cycles since trigger. This information is send with the CLOCK word after the HIT word. If hits of different channels are within the same clock cycle, the clock information is send only once after the last hit of this group.</p>
+<p>After the two header words the hits of the event are send. The HIT word contains the channel number and the high resolution sampling information - the offset between the 200<i>MHz</i> sampling clock and the signal - but not the number of clock cycles since trigger. This information is send with the CLOCK word after the HIT word. If hits of different channels are within the same clock cycle, the clock information is send only once after the last hit of this group.</p>
 
 <h2>Extracting the high resolution timing information</h2>
 
@@ -53,7 +53,7 @@ During an event, the following errors could be encoded into the error flags of t
 
 <table>
 <tr><td><b>bit</b></td><td><b>error</b></td><td><b>description</b></td></tr>
-<tr><td align="right">0</td><td>trigger during busy</td><td>There was at least one trigger while the TDC was still busy pushing the data from the BRAM into the DATA-FIFO. Such triggers are ignored.</td></tr>
-<tr><td align="right">1</td><td>DATA FIFO overflow</td><td>The event was too large, some of the older hits of this event could not be pushed into the DATA-FIFO. These hits are lost.</td></tr>
-<tr><td align="right">2</td><td>too old tdc data ignored</td><td>While pushing the data from the BRAM into the DATA-FIFO, the TDC encountered hits older than specified by the maximum trigger window limit. All hits older than this limit were ignored. (The first "to old" hit still makes it into the data.)</td></tr>
+<tr><td align="right">0</td><td>trigger&nbsp;during&nbsp;busy</td><td>There was at least one trigger while the TDC was still busy pushing the data from the BRAM into the DATA-FIFO. Such triggers are ignored.</td></tr>
+<tr><td align="right">1</td><td>DATA&nbsp;FIFO&nbsp;overflow</td><td>The event was too large, some of the older hits of this event could not be pushed into the DATA-FIFO. These hits are lost.</td></tr>
+<tr><td align="right">2</td><td>too&nbsp;old&nbsp;tdc&nbsp;data&nbsp;ignored</td><td>While pushing the data from the BRAM into the DATA-FIFO, the TDC encountered hits older than specified by the maximum trigger window limit. All hits older than this limit were ignored. (The first "to old" hit still makes it into the data.)</td></tr>
 </table>
