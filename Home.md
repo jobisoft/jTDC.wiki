@@ -24,6 +24,12 @@ WIKIDOC CONFIG -->
 	h2 { margin-top: 3ex; }
 	h3 { margin-top: 3ex; }
 
+	table.datafifo td, table.combinedtime td { border:1px solid grey; }
+	td.green {background-color: #73e600;}
+	td.yellow {background-color: yellow;}
+
+
+
 	img { padding: 5px; }
 	img.nr001 { width:30%; padding: 10px; }
 	img.nr002 { width:64%; }
@@ -32,8 +38,8 @@ WIKIDOC CONFIG -->
 	img.nr005 { width:76%; }
 	img.nr006 { width:76%; }
 	img.nr007 { width:80%; padding: 20px 0 20px 0; }
-	img.nr008 { width:80%; }
-	img.nr009 { width:80%; }
+	img.nr008 { width:95%; padding: 0; }
+	img.nr009 { width:95%; padding: 0; }
 	.covertitle { padding-top: 40%; text-align: right; font-weight:bold; font-size: 30pt; }
 	.generated { font-weight:normal; font-size: 9pt; }
 </STYLE>
