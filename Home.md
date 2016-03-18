@@ -32,6 +32,8 @@ WIKIDOC CONFIG -->
 	img.nr005 { width:76%; }
 	img.nr006 { width:76%; }
 	img.nr007 { width:80%; padding: 20px 0 20px 0; }
+	img.nr008 { width:80%; }
+	img.nr009 { width:80%; }
 	.covertitle { padding-top: 40%; text-align: right; font-weight:bold; font-size: 30pt; }
 	.generated { font-weight:normal; font-size: 9pt; }
 </STYLE>
