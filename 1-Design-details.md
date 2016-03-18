@@ -14,7 +14,7 @@ On Xilinx Spartan6 FPGAs, a single BRAM can be configured as 32x512, which provi
 <li>Input status of 32 data channels are used as BRAM inputs.</li>
 </ul>
 
-This setup allows to reconstruct the input status of all 32 channels for the last 2500 ns (after the BRAM looped once). Since the input status of each channel is refreshed every 5ns, the BRAM recorder has a double pulse resolution of 5ns (if two hits are within 5ns, only one of them will be recorded).
+This setup allows to reconstruct the input status of all 32 channels for the last 2500<i>ns</i> (after the BRAM looped once). Since the input status of each channel is refreshed every 5<i>ns</i>, the BRAM recorder has a double pulse resolution of 5<i>ns</i> (if two hits are within 5<i>ns</i>, only one of them will be recorded).
 
 <h2>Trigger channel</h2>
 
@@ -40,15 +40,15 @@ By flipping the page bit, the former write-to-page becomes the read-from-page. T
 
 <h2>High resolution sampling & encoding</h2>
 
-To obtain a resolution higher than the 5ns from sampling with the system clock, the jTDC implements the tapped-delay-line method using carry chains.
+To obtain a resolution higher than the 5<i>ns</i> from sampling with the system clock, the jTDC implements the tapped-delay-line method using carry chains.
 
 <p align="center">
 <img class="nr004" src="https://raw.githubusercontent.com/wiki/jobisoft/jTDC/img_implementation/TDL.png">
 </p>
 
-To reduce the length of the carry chain, it is driven by 400Mhz instead of 200Mhz and its 84 steps cover a bit more than 2.5ns. The 84 bits wide high resolution pattern received from the carry chain sampler is encoded into 7 bits, representing the position of the leading edge of the signal inside the chain, the desired high resolution time information. This implies, that only one leading edge within 2.5ns can be recorded (the first one).
+To reduce the length of the carry chain, it is driven by 400Mhz instead of 200Mhz and its 84 steps cover a bit more than 2.5<i>ns</i>. The 84 bits wide high resolution pattern received from the carry chain sampler is encoded into 7 bits, representing the position of the leading edge of the signal inside the chain, the desired high resolution time information. This implies, that only one leading edge within 2.5<i>ns</i> can be recorded (the first one).
 
-The 7bit information from the encoder is transferred to the 200Mhz clock domain and the relation to the 400Mhz clock is stored in an additional 8th bit. If there are two hits within one 200Mhz clock cycle, only the first one survives, so the double pulse resolution is 5ns.
+The 7bit information from the encoder is transferred to the 200Mhz clock domain and the relation to the 400Mhz clock is stored in an additional 8th bit. If there are two hits within one 200Mhz clock cycle, only the first one survives, so the double pulse resolution is 5<i>ns</i>.
 
 <p align="center">
 <img class="nr005" src="https://raw.githubusercontent.com/wiki/jobisoft/jTDC/img_implementation/high_resolution_TDC.png">
