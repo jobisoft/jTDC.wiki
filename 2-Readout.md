@@ -42,7 +42,7 @@ This allows to re-interpret the combined hit information with a course clock sam
 
 This "merges" the two bin groups seen before and doubles the available statistics. 
 
-<p><b>If we assume that the input data is white noise and that we have enough statistics, the merged high resolution bin distribution can be used to calculate the individual with of each bin: Normalize the integral of the merged histogram to 2.5<i>ns</i>. This is the main working principle of the jTDC.</b></p>
+<p><b>If we assume that the input data is white noise and that we have enough statistics, the merged high resolution bin distribution can be used to calculate the individual width of each bin: Normalize the integral of the merged histogram to 2.5<i>ns</i>. This is the main working principle of the jTDC.</b></p>
 
 If the above data is merged and normalized to 2.5<i>ns</i>, the following integrated nonliniarity plot can be created:
 
