@@ -14,16 +14,19 @@ WIKIDOC CONFIG -->
 	html { font-family: Verdana,Geneva,sans-serif; font-size: 10pt; }
 
 	table { border-collapse: collapse;  margin: 1em 0 1em 0; width: 90%; margin-left: auto; margin-right: auto; }
-	table, th, td {	border: 1px solid #ccc; }
-	.table tr:nth-child(odd) { background-color: #eee; }
-	table tr:first-child { background-color: #eee; }
+	table { border: 1px solid #ccc; }
+	tr td:first-child { border-right: 1px solid #ccc; width: 2.5cm !important;  }
+	tr.topborder td { border-top: 1px solid #ccc; }
+	table tr:first-child { background-color: #ddd; }
 	table td { font-family: Verdana,Geneva,sans-serif; font-size: 8pt; vertical-align: top; padding: 5px; }
 
 	.breakbefore, h1 { page-break-before: always; }
-	h2 { margin-top: 20px; }
+	h2 { margin-top: 3ex; }
+	h3 { margin-top: 3ex; }
+
 	img { padding: 5px; }
 	img.nr001 { width:30%; padding: 10px; }
-	img.nr002 { width:70%; }
+	img.nr002 { width:64%; }
 	img.nr003 { width:80%; }
 	img.nr004 { width:80%; }
 	img.nr005 { width:76%; }
