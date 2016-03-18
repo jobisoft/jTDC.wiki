@@ -9,7 +9,7 @@ The central element of the jTDC is the BRAM recorder. Since most FPGAs feature l
 On Xilinx Spartan6 FPGAs, a single BRAM can be configured as 32x512, which provides storage for 512 32bit words (9 bit address space). Consider the following setup: 
 
 <ul>
-<li>BRAM is driven by a 200MHz clock and is always in write mode.</li>
+<li>BRAM is driven by a 200<i>MHz</i> clock and is always in write mode.</li>
 <li>9bit-BRAM-address is incremented on each clock cycle (looping after 512 cycles).</li>
 <li>Input status of 32 data channels are used as BRAM inputs.</li>
 </ul>
@@ -46,9 +46,9 @@ To obtain a resolution higher than the 5<i>ns</i> from sampling with the system 
 <img class="nr004" src="https://raw.githubusercontent.com/wiki/jobisoft/jTDC/img_implementation/TDL.png">
 </p>
 
-To reduce the length of the carry chain, it is driven by 400Mhz instead of 200Mhz and its 84 steps cover a bit more than 2.5<i>ns</i>. The 84 bits wide high resolution pattern received from the carry chain sampler is encoded into 7 bits, representing the position of the leading edge of the signal inside the chain, the desired high resolution time information. This implies, that only one leading edge within 2.5<i>ns</i> can be recorded (the first one).
+To reduce the length of the carry chain, it is driven by 400<i>MHz</i> instead of 200<i>MHz</i> and its 84 steps cover a bit more than 2.5<i>ns</i>. The 84 bits wide high resolution pattern received from the carry chain sampler is encoded into 7 bits, representing the position of the leading edge of the signal inside the chain, the desired high resolution time information. This implies, that only one leading edge within 2.5<i>ns</i> can be recorded (the first one).
 
-The 7bit information from the encoder is transferred to the 200Mhz clock domain and the relation to the 400Mhz clock is stored in an additional 8th bit. If there are two hits within one 200Mhz clock cycle, only the first one survives, so the double pulse resolution is 5<i>ns</i>.
+The 7bit information from the encoder is transferred to the 200<i>MHz</i> clock domain and the relation to the 400<i>MHz</i> clock is stored in an additional 8th bit. If there are two hits within one 200<i>MHz</i> clock cycle, only the first one survives, so the double pulse resolution is 5<i>ns</i>.
 
 <p align="center">
 <img class="nr005" src="https://raw.githubusercontent.com/wiki/jobisoft/jTDC/img_implementation/high_resolution_TDC.png">
