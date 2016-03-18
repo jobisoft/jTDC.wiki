@@ -4,7 +4,7 @@ To obtain the actual event data, read as many 32bit words from the DATA-FIFO (0x
 event size. Each of these 32bit words contains two 16bit words of TDC data. The possible types of 16bit words
 are as follows:
 
-<table CELLPADDING="3" class="datafifo">
+<table CELLPADDING="3" class="datafifo" align="center">
 <tr><td><b>16bit word</b></td><td><b>15</b></td><td><b>14</b></td><td><b>13</b></td><td class="border-right"><b>12</b></td><td align="CENTER"><b>11 &nbsp; 10 &nbsp; 9 &nbsp; 8</b></td><td align="CENTER"><b>7 &nbsp; 6 &nbsp; 5 &nbsp; 4</b></td><td align="CENTER"><b>3 &nbsp; 2 &nbsp; 1 &nbsp; 0</b></td></tr>
 <tr><td>HEADER1</td><td>1</td><td>1</td><td>0</td><td colspan="4" align="center">event size</td></tr>
 <tr><td>HEADER2</td><td>1</td><td>1</td><td>1</td><td colspan="2" align="center">geoid</td><td colspan="2" align="center">bits per channel</td></tr>
@@ -21,7 +21,7 @@ An event always starts with a HEADER1 word followed by a HEADER2 word and ends w
 
 For each hit the jTDC provides a 13bit clock counter (coarse sampling information with 5<i>ns</i> resolution) and a 8bit high resolution information. These two information can be combined to get the full 21bit tdc time information:
 
-<table CELLPADDING="3" class="combinedtime">
+<table CELLPADDING="3" class="combinedtime" align="center">
 <tr><td align="center">20 19 18 17 16</td><td align="center">15 14 13 12</td><td align="center">11 10 9 8</td><td align="center">7 6 5 4</td><td align="center">3 2 1 0</td></tr>
 <tr><td align="center" colspan="3">200<i>MHz</i> clock sampling</td><td align="center" colspan="2">high resolution bin</td></tr>
 </table>
@@ -36,7 +36,7 @@ Filling just the high resolution bin numbers of a larger set of tdc events into 
 
 This allows to re-interpret the combined hit information with a course clock sampling of 400<i>MHz</i>:
 
-<table CELLPADDING="3" class="combinedtime">
+<table CELLPADDING="3" class="combinedtime" align="center">
 <tr><td align="center">20 19 18 17 16</td><td align="center">15 14 13 12</td><td align="center">11 10 9 8 7 </td><td align="center">6 5 4</td><td align="center">3 2 1 0</td></tr>
 <tr><td align="center" colspan="3">400<i>MHz</i> clock sampling</td><td align="center" colspan="2">high resolution bin</td></tr>
 </table>
