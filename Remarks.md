@@ -1,3 +1,7 @@
+<!-- WIKIDOC PDFONLY
+<h1>###_WIKIDOC_TITLE_###</h1>
+WIKIDOC PDFONLY -->
+
 <ul>
 <li>enable serializer look-ahead logic
 <li>measure impact of look-ahead logic

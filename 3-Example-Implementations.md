@@ -1,3 +1,7 @@
+<!-- WIKIDOC PDFONLY
+<h1>###_WIKIDOC_TITLE_###</h1>
+WIKIDOC PDFONLY -->
+
 <p>At current, there are only two example implementations for the VFB6 FPGA board <a href="http://www.elbonn.de/cms/downloader.php?filename=ELB-VME-VFB6-Product-Description.pdf">(&#8599;)</a> manufactured by ELB <a href="http://www.elbonn.de/cms/item.php?theme=contact&language=en">(&#8599;)</a> with two different input cards configuration. I will include any other working implementation for other FPGA boards, if provided.</p>
 
 <p>The VFB6 board has the following I/O:</p>
