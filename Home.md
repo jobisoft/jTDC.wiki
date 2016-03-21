@@ -154,7 +154,7 @@ WIKIDOC PDFONLY -->
 <li>Double pulse resolution: 5<i>ns</i> **</li>
 <li>Max hits per event stored in DATA-FIFO: 15.360, limiting the trigger window to 775<i>ns</i> at full rate on all channels (at lower rate limited by BRAM size to 1250<i>ns</i>).</li> 
 <li>Readout during lifetime.</li>
-<li>2 Trigger outputs available ** (logical OR of all input signals or subsets).</li> 
+<li>2 Trigger outputs available (logical OR of all input signals or subsets).</li> 
 </ul>
 
 <p>** These features are limited by the hardware (Xilinx Spartan 6) and cannot be easily improved. All other limits are limits by choice (only 17% of RAM resources used, so plenty of space for more channels/larger FIFOs).</p>
