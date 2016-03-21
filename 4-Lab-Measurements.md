@@ -23,11 +23,11 @@ WIKIDOC PDFONLY -->
 </p>
 
 <p align="center">
-<img src="https://raw.githubusercontent.com/wiki/jobisoft/jTDC/img_labtests/temp50.pdf">
+<img src="https://raw.githubusercontent.com/wiki/jobisoft/jTDC/img_labtests/temp50.pdf.jpg">
 </p>
 
 <p align="center">
-<img src="https://raw.githubusercontent.com/wiki/jobisoft/jTDC/img_labtests/temp100.pdf">
+<img src="https://raw.githubusercontent.com/wiki/jobisoft/jTDC/img_labtests/temp100.pdf.jpg">
 </p>
 
 <p align="center">
