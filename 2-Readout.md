@@ -54,7 +54,7 @@ WIKIDOC PDFONLY -->
 
 <p>Why are there two groups of filled bins? The coarse sampling is actually done at 400<i>MHz</i> and the result is transferred to the 200<i>MHz</i> system clock. The highest bit of the high resolution sampling information is simply the clock information (even/odd) of the 400<i>MHz</i> sampling clock with respect to the 200<i>MHz</i> system clock. Since both bin groups (0-78 and 128-206) are produced by the exact same tapped delay line inside the FPGA, they should have the same distribution.</p>
 
-<p>This allows to re-interpret the combined hit information with a course clock sampling of 400<i>MHz</i>:</p>
+<p>This allows to re-interpret the combined hit information with a coarse clock sampling of 400<i>MHz</i>:</p>
 
 <p align="center" class="wiki_only">
 <img class="img_400mhz" src="https://raw.githubusercontent.com/wiki/jobisoft/jTDC/generated-images/400mhz.PNG">
