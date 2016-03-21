@@ -8,17 +8,11 @@ WIKIDOC PDFONLY -->
 event size. Each of these 32bit words contains two 16bit words of TDC data. The possible types of 16bit words
 are as follows:</p>
 
-<table class="wiki_only">
-<tr><td><b>16bit word</b></td><td align="center"><b>15</b></td><td align="center"><b>14</b></td><td align="center"><b>13</b></td><td align="center"><b>12</b></td><td align="CENTER"><b>11 &nbsp; 10 &nbsp; 9 &nbsp; 8</b></td><td align="CENTER"><b>7 &nbsp; 6 &nbsp; 5 &nbsp; 4</b></td><td align="CENTER"><b>3 &nbsp; 2 &nbsp; 1 &nbsp; 0</b></td></tr>
-<tr><td><b>HEADER1</b></td><td align="center">1</td><td align="center">1</td><td align="center">0</td><td colspan="4" align="center" class="yellow">event size</td></tr>
-<tr><td><b>HEADER2</b></td><td align="center">1</td><td align="center">1</td><td align="center">1</td><td colspan="2" align="center" class="green">geoid</td><td colspan="2" align="center" class="yellow">bits per channel</td></tr>
-<tr><td><b>HIT</b></td><td align="center">0</td><td colspan="4" align="center" class="green">channel number</td><td colspan="2" align="center" class="yellow">8bit high resolution sampling</td></tr>
-<tr><td><b>CLOCK</b></td><td align="center">1</td><td align="center">0</td><td align="center">0</td><td colspan="4" align="center" class="yellow">13bit clock counter since trigger</td></tr>
-<tr><td><b>FILLER</b></td><td align="center">1</td><td align="center">0</td><td align="center">1</td><td align="center">1</td><td colspan="3" align="center"></td></tr>
-<tr><td><b>TRAILER</b></td><td align="center">1</td><td align="center">0</td><td align="center">1</td><td align="center">0</td><td colspan="1" align="center" class="green">error flags</td><td colspan="2" align="center" class="yellow">lowest 8 bit of event number</td></tr>
-</table>
+<p align="center" class="wiki_only">
+<img class="img_datafifo" src="https://raw.githubusercontent.com/wiki/jobisoft/jTDC/generated-images/datafifo.PNG">
+</p>
 
-<!-- WIKIDOC PDFONLY
+<!-- WIKIDOC PDFONLY datafifo
 <table CELLPADDING="3" class="datafifo">
 <tr><td><b>16bit word</b></td><td>15</td><td>14</td><td>13</td><td>12</td><td>11</td><td>10</td><td>9</td><td>8</td><td>7</td><td>6</td><td>5</td><td>4</td><td>3</td><td>2</td><td>1</td><td>0</td></tr>
 <tr><td><b>HEADER1</b></td><td>1</td><td>1</td><td>0</td><td colspan="13" class="yellow">event size</td></tr>
@@ -40,12 +34,11 @@ WIKIDOC PDFONLY -->
 
 <p>For each hit the jTDC provides a 13bit clock counter (coarse sampling information with 5<i>ns</i> resolution) and a 8bit high resolution information. These two information can be combined to get the full 21bit tdc time information:</p>
 
-<table class="wiki_only">
-<tr><td align="center">20 19 18 17 16</td><td align="center">15 14 13 12</td><td align="center">11 10 9 8</td><td align="center">7 6 5 4</td><td align="center">3 2 1 0</td></tr>
-<tr><td align="center" colspan="3" class="green">13bit 200<i>MHz</i> clock sampling</td><td align="center" colspan="2" class="yellow">8bit high resolution</td></tr>
-</table>
+<p align="center" class="wiki_only">
+<img class="img_200mhz" src="https://raw.githubusercontent.com/wiki/jobisoft/jTDC/generated-images/200mhz.PNG">
+</p>
 
-<!-- WIKIDOC PDFONLY
+<!-- WIKIDOC PDFONLY 200mhz
 <table CELLPADDING="3" class="combinedtime">
 <tr><td>20</td><td>19</td><td>18</td><td>17</td><td>16</td><td>15</td><td>14</td><td>13</td><td>12</td><td>11</td><td>10</td><td>9</td><td>8</td><td>7</td><td>6</td><td>5</td><td>4</td><td>3</td><td>2</td><td>1</td><td>0</td></tr>
 <tr><td colspan="13" class="green">13bit 200<i>MHz</i> clock sampling</td><td colspan="8" class="yellow">8bit high resolution</td></tr>
@@ -63,12 +56,11 @@ WIKIDOC PDFONLY -->
 
 <p>This allows to re-interpret the combined hit information with a course clock sampling of 400<i>MHz</i>:</p>
 
-<table class="wiki_only">
-<tr><td align="center">20 19 18 17 16</td><td align="center">15 14 13 12</td><td align="center">11 10 9 8 7 </td><td align="center">6 5 4</td><td align="center">3 2 1 0</td></tr>
-<tr><td align="center" colspan="3" class="green">14bit 400<i>MHz</i> clock sampling</td><td align="center" colspan="2" class="yellow">7bit high resolution</td></tr>
-</table>
+<p align="center" class="wiki_only">
+<img class="img_400mhz" src="https://raw.githubusercontent.com/wiki/jobisoft/jTDC/generated-images/400mhz.PNG">
+</p>
 
-<!-- WIKIDOC PDFONLY
+<!-- WIKIDOC PDFONLY 400mhz
 <table CELLPADDING="3" class="combinedtime">
 <tr><td>20</td><td>19</td><td>18</td><td>17</td><td>16</td><td>15</td><td>14</td><td>13</td><td>12</td><td>11</td><td>10</td><td>9</td><td>8</td><td>7</td><td>6</td><td>5</td><td>4</td><td>3</td><td>2</td><td>1</td><td>0</td></tr>
 <tr><td colspan="14" class="green">14bit 400<i>MHz</i> clock sampling</td><td colspan="7" class="yellow">7bit high resolution</td></tr>

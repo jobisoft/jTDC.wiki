@@ -1,5 +1,5 @@
 <!-- WIKIDOC CONFIG
---filename jtdc-documentation.pdf
+--filename ../jTDC/documentation/jtdc-documentation.pdf
 --page-size A4
 --margin-top 2cm
 --margin-left 2cm
