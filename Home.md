@@ -23,8 +23,8 @@ WIKIDOC CONFIG -->
 	table { border-collapse: collapse;  margin: 1em auto 1em auto; width: 90%;}	
 	table { border: 1px solid #ccc; }
 	
-	/* 	As defined by --print-media-type, the PDF will use media print
-		and the PNG will use media screen. */
+	/* 	As defined by --print-media-type, the PDF will use media print.
+		The PNG however will use media screen. */
 	@media screen {
 		table {  margin-left: 0; margin-right: 0; }
 	}
@@ -42,7 +42,6 @@ WIKIDOC CONFIG -->
 	table.datafifo td:first-child { text-align: left; }
 	table.datafifo tr:first-child td { font-weight: bold; }
 
-
 	table.combinedtime td { text-align: center;  width: auto !important; }
 
 	.green {background-color: #73e600;}
@@ -55,11 +54,11 @@ WIKIDOC CONFIG -->
 	img.simple_tdc { width:82%; }
 	img.doublepage_TDC { width:82%; }
 	img.TDL { width:70%; }
-	img.high_resolution_TDC { width:72%; }
-	img.jTDC { width:72%; }
+	img.jTDC { width:82%; }
 	img.serializer { width:80%; padding: 20px 0 20px 0; }
-	img.nr008 { width:95%; padding: 0; }
-	img.nr009 { width:95%; padding: 0; }
+	img.readout_inl { width:62%; padding: 0; }
+	img.readout_dnl { width:62%; padding: 0; }
+	img.lab { padding:0; }
 </STYLE>
 </head>
 <body>

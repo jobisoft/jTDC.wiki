@@ -2,7 +2,7 @@
 <h1>###_WIKIDOC_TITLE_###</h1>
 WIKIDOC PDFONLY -->
 
-<p>If there is an event ready for read-out, a read request to the EVENT-FIFO (0xbase8888) will return a 32bit word which contains its event number (highest 16 bits) and its event size (lowest 13 bits). Otherwise, it will return 0.</p>
+<p>If there is an event ready for read-out, a read request to the EVENT-FIFO (0xbase8888) will return a 32bit word which contains the event number (highest 16 bits) and the event size (lowest 13 bits). Otherwise, it will return 0.</p>
 
 <p>To obtain the actual event data, read as many 32bit words from the DATA-FIFO (0xbase4444) as indicated by the
 event size. Each of these 32bit words contains two 16bit words of TDC data. The possible types of 16bit words
@@ -28,14 +28,14 @@ WIKIDOC PDFONLY -->
 
 <p>An event always starts with a HEADER1 word followed by a HEADER2 word and ends with a TRAILER word. If the TRAILER word is not 32bit aligned, a FILLER word is inserted before the TRAILER.</p>
 
-<p>After the two header words the hits of the event are send. The HIT word contains the channel number and the high resolution sampling information - the offset between the 200<i>MHz</i> sampling clock and the signal - but not the number of clock cycles since trigger. This information is send with the CLOCK word after the HIT word. If hits of different channels are within the same clock cycle, the clock information is send only once after the last hit of this group.</p>
+<p>The header words are followed by the hits of the event. The HIT word contains the channel number and the high resolution sampling information - the offset between the 200<i>MHz</i> sampling clock and the signal - but not the number of clock cycles since trigger. This information is send with the CLOCK word after the HIT word. If hits of different channels are within the same clock cycle, the clock information is send only once after the last hit of this group.</p>
 
-<h2 class="breakbefore">2.1 Extracting time information from raw tdc data</h2>
+<h2>2.1 Extracting times from raw HIT and CLOCK words</h2>
 
-<p>For each hit the jTDC provides a 13bit clock counter (coarse sampling information with 5<i>ns</i> resolution) and a 8bit high resolution information. These two information can be combined to get the full 21bit tdc time information:</p>
+<p>For each hit the jTDC provides a 13bit clock counter (coarse sampling at 200<i>MHz</i>) and a 8bit high resolution sampling information. These two information can be combined to get the full 21bit tdc time information:</p>
 
 <p align="center" class="wiki_only">
-<img class="img_200mhz" src="https://raw.githubusercontent.com/wiki/jobisoft/jTDC/generated-images/200mhz.PNG">
+<img class="200mhz" src="https://raw.githubusercontent.com/wiki/jobisoft/jTDC/generated-images/200mhz.PNG">
 </p>
 
 <!-- WIKIDOC PDFONLY 200mhz
@@ -45,16 +45,7 @@ WIKIDOC PDFONLY -->
 </table>
 WIKIDOC PDFONLY -->
 
-
-<p>Filling just the high resolution bin numbers of a larger set of tdc events into a histogram, produces a differential nonliniarity plot:</p>
-
-<p align="center">
-<img class="nr008" src="https://raw.githubusercontent.com/wiki/jobisoft/jTDC/img_sampling/entries_per_bin.png">
-</p>
-
-<p>Why are there two groups of filled bins? The coarse sampling is actually done at 400<i>MHz</i> and the result is transferred to the 200<i>MHz</i> system clock. The highest bit of the high resolution sampling information is simply the clock information (even/odd) of the 400<i>MHz</i> sampling clock with respect to the 200<i>MHz</i> system clock. Since both bin groups (0-78 and 128-206) are produced by the exact same tapped delay line inside the FPGA, they should have the same distribution.</p>
-
-<p>This allows to re-interpret the combined hit information with a coarse clock sampling of 400<i>MHz</i>:</p>
+As described in the previous chapter, the coarse sampling was actually done at 400<i>MHz</i>, so bit #7 of the high resolution sampling information is simply the clock state of the 400<i>MHz</i> sampling clock and the true high resolution sampling information is only 7bit wide:</p>
 
 <p align="center" class="wiki_only">
 <img class="img_400mhz" src="https://raw.githubusercontent.com/wiki/jobisoft/jTDC/generated-images/400mhz.PNG">
@@ -67,17 +58,20 @@ WIKIDOC PDFONLY -->
 </table>
 WIKIDOC PDFONLY -->
 
-<p>This "merges" the two bin groups seen before and doubles the available statistics.</p>
 
-<p><b>If we assume that the input data is white noise and that we have enough statistics, the merged high resolution bin distribution can be used to calculate the individual width of each bin: Normalize the integral of the merged histogram to 2.5<i>ns</i>. This is the main working principle of the jTDC.</b></p>
-
-<p class="breakbefore">If the given example data is merged and normalized to 2.5<i>ns</i>, the following integrated nonliniarity plot can be created:</p>
+<p class="breakbefore">Filling these reduced 7bit high resolution bin numbers of a larger set of tdc events into a histogram, produces a differential nonliniarity plot:</p>
 
 <p align="center">
-<img class="nr009" src="https://raw.githubusercontent.com/wiki/jobisoft/jTDC/img_sampling/width_per_bin.png">
+<img class="readout_dnl" src="https://raw.githubusercontent.com/wiki/jobisoft/jTDC/img_labtests/dnl.pdf.jpg">
 </p>
 
-<p>From this data one can obtain the time for each tdc bin. This offline calibration needs to be done for each tdc channel.</p>
+<p>If we assume that the input data is white noise and that we have enough statistics, the above bin distribution can be used to calculate the individual width of each bin by normalizing the integral of the histogram to 2.5<i>ns</i>:</p>
+
+<p align="center">
+<img  class="readout_inl" src="https://raw.githubusercontent.com/wiki/jobisoft/jTDC/img_labtests/inl.pdf.jpg">
+</p>
+
+<p>From this data one can obtain the time for each tdc bin. This offline calibration needs to be done for each tdc channel. For a detailed howto look at the source of <i>jAnalyzer</i>, which is doing just that.</p>
 
 <h2>2.2 Error Flags</h2>
 
@@ -85,7 +79,7 @@ WIKIDOC PDFONLY -->
 
 <table>
 <tr><td><b>bit</b></td><td><b>error</b></td><td><b>description</b></td></tr>
-<tr><td align="right">0</td><td>trigger&nbsp;during&nbsp;busy</td><td>There was at least one trigger while the TDC was still busy pushing the data from the BRAM into the DATA-FIFO. Such triggers are ignored.</td></tr>
-<tr><td align="right">1</td><td>DATA&nbsp;FIFO&nbsp;overflow</td><td>The event was too large, some of the older hits of this event could not be pushed into the DATA-FIFO. These hits are lost.</td></tr>
+<tr><td align="right">0</td><td>trigger&nbsp;during&nbsp;read-out</td><td>There was at least one trigger while the TDC was still busy pushing the data from the BRAM into the DATA-FIFO. Such triggers are ignored.</td></tr>
+<tr><td align="right">1</td><td>data&nbsp;fifo&nbsp;overflow</td><td>The event was too large, some of the older hits of this event could not be pushed into the DATA-FIFO. These hits are lost.</td></tr>
 <tr><td align="right">2</td><td>too&nbsp;old&nbsp;tdc&nbsp;data&nbsp;ignored</td><td>While pushing the data from the BRAM into the DATA-FIFO, the TDC encountered hits older than specified by the maximum trigger window limit. All hits older than this limit were ignored. (The first "to old" hit still makes it into the data.)</td></tr>
 </table>

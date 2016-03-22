@@ -52,19 +52,21 @@ This setup allows to reconstruct the input status of all 32 channels for the las
 
 <p>The 7bit information from the encoder is transferred to the 200<i>MHz</i> clock domain and the state of the 400<i>MHz</i> clock is stored in an additional 8th bit. If there are two hits within one 200<i>MHz</i> clock cycle, only the first one survives, so the double pulse resolution is 5<i>ns</i>.</p>
 
-<p>For each input channel, the BRAM has to store the single hit bit (hit or no hit) and the 8bit high resolution time information. So lots of BRAM is needed, but there usually is plenty. The final jTDC uses 17% of the available BRAM on a Xilinx XC6SLX150.</p>
+<p>For each input channel, the BRAM has to store the single hit bit (hit or no hit) and the 8bit high resolution time information. So lots of BRAM is needed, but there usually is plenty. The jTDC uses only 17% of the available BRAM on a Xilinx XC6SLX150.</p>
 
 <h2>1.5 Serializer</h2>
 
-<p>The serializer automates the read-out process. As soon as it recognizes the busy state of the tdc (that means a page is waiting for read-out), it rewinds the page and extracts all hits and pushes the data into a FIFO. At the same time, the serializer generates some additional information for each event, stored in header and trailer words written to the FIFO alongside the hit data.</p>
+<p>The serializer automates the read-out process. As soon as it recognizes the busy state of the tdc (that means a page is waiting for read-out), it rewinds the page and extracts all hits and pushes the data into two FIFOs: An EVENT FIFO which contains an entry for each stored tdc event (containing the event number and the event size), and a DATA FIFO, which actually contains the data. The serializer generates some additional information for each event, stored as header and trailer words in the DATA FIFO alongside the hit data.</p>
 
 <p align="center">
 <img class="jTDC" src="https://raw.githubusercontent.com/wiki/jobisoft/jTDC/img_implementation/jTDC_big.png">
 </p>
 
-<p>After the page has been read-out, the serializer issues the restart command, so the jTDC can process new triggers again. The serializier fills two different FIFOs: An event FIFO which contains an entry for each stored tdc event (containing an event number and the event size), and a data FIFO, which actually contains the data. If the serializer is not able to push any more data in the FIFOs, because they are full (not read out), it simply stops processing (thus not issuing any readnext or restart commands).</p>
+<p>If the serializer is not able to push any more data in the FIFOs, because they are full (not beeing read out), it simply stops processing the BRAM, thus not issuing any readnext or restart commands. If the event is larger than the the DATA FIFO, the serializer has to truncate the event, because the EVENT FIFO is only written after the entire event has been pushed into the DATA FIFO - which will never happen, if the event is to large. This will be indicated by the error flag <i>data fifo overflow</i> in the trailer word of that event.</p>
 
-<p class="breakbefore">The serializer got its name, because it actually has to serialize the parallel BRAM data. The data chunk it gets from the BRAM recorder after issuing a readnext command contains the input condition of ALL input channels at a certain time. Most channels are probably empty and the serializer has to find the ones which contain a hit and has to push them into the data FIFO (one FIFO entry per hit).</p>
+<p>After the page has been read-out, the serializer issues the restart command, so the jTDC can process new triggers again. If a trigger was received during read-out, the trailer word of that event will contain the error flag <i>trigger during read-out</i>.</p>
+
+<p>The serializer got its name, because it actually has to serialize the parallel BRAM data. The data chunk it gets from the BRAM recorder after issuing a readnext command contains the input condition of ALL input channels at a certain time. Most channels are probably empty and the serializer has to find the ones which contain a hit and has to push them into the data FIFO (one FIFO entry per hit).</p>
 
 <p align="center">
 <img class="serializer" src="https://raw.githubusercontent.com/wiki/jobisoft/jTDC/img_implementation/serializer.png">
