@@ -9,6 +9,7 @@
 --footer-font-size 6
 --footer-spacing 10
 --footer-right [page]
+--print-media-type 
 WIKIDOC CONFIG -->
 
 <!-- WIKIDOC HTMLHEAD
@@ -19,8 +20,15 @@ WIKIDOC CONFIG -->
 	.covertitle { padding-top: 40%; text-align: right; font-weight:bold; font-size: 40px; }
 	.generated { font-weight:normal; font-size: 12px; }
 
-	table { border-collapse: collapse;  margin: 1em 0 1em 0; width: 90%; margin-left: auto; margin-right: auto; }
+	table { border-collapse: collapse;  margin: 1em auto 1em auto; width: 90%;}	
 	table { border: 1px solid #ccc; }
+	
+	/* 	As defined by --print-media-type, the PDF will use media print
+		and the PNG will use media screen. */
+	@media screen {
+		table {  margin-left: 0; margin-right: 0; }
+	}
+
 	tr td:first-child { border-right: 1px solid #ccc; width: 2.5cm !important;  }
 	tr.topborder td { border-top: 1px solid #ccc; }
 	table tr:first-child { background-color: #ddd; }
@@ -153,7 +161,7 @@ WIKIDOC PDFONLY -->
 <li>Minimum length of input signals: 3<i>ns</i> **</li>
 <li>Double pulse resolution: 5<i>ns</i> **</li>
 <li>Max hits per event stored in DATA-FIFO: 15.360, limiting the trigger window to 775<i>ns</i> at full rate on all channels (at lower rate limited by BRAM size to 1250<i>ns</i>).</li> 
-<li>Readout during lifetime.</li>
+<li>Read-out during lifetime.</li>
 <li>2 Trigger outputs available (logical OR of all input signals or subsets).</li> 
 </ul>
 

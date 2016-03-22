@@ -28,19 +28,19 @@ This setup allows to reconstruct the input status of all 32 channels for the las
 <img class="nr002" src="https://raw.githubusercontent.com/wiki/jobisoft/jTDC/img_implementation/simple_tdc.png">
 </p>
 
-<p>A busy flag indicates, whether the tdc is recording or waiting for readout. The readout is controlled by sending "readnext" commands via VME, to decrement the 9bit-BRAM-address. The currently addressed memory cell can be read via VME. After all data has been read by rewinding the BRAM, a "restart" command is issued and the tdc switches back to recording mode.</p>
+<p>A busy flag indicates, whether the tdc is recording or waiting for read-out. The read-out is controlled by sending "readnext" commands via VME, to decrement the 9bit-BRAM-address. The currently addressed memory cell can be read via VME. After all data has been read by rewinding the BRAM, a "restart" command is issued and the tdc switches back to recording mode.</p>
 
-<p>During readout, this kind of tdc is not recording any data and is ignoring trigger inputs.</p>
+<p>During read-out, this kind of tdc is not recording any data and is ignoring trigger inputs.</p>
 
 <h2>1.3 Double page memory</h2>
 
-<p>The tdc should continue to record data during readout. This is achieved by using two independent memory areas. On a trigger input, the recording is not stopped but simply continued in a second memory page by flipping the page bit: The page bit is used as the 9th bit of the BRAM-read-address and the inverted page bit is used as the 9th bit of the BRAM-write-address.</p>
+<p>The tdc should continue to record data during read-out. This is achieved by using two independent memory areas. On a trigger input, the recording is not stopped but simply continued in a second memory page by flipping the page bit: The page bit is used as the 9th bit of the BRAM-read-address and the inverted page bit is used as the 9th bit of the BRAM-write-address.</p>
 
 <p align="center">
 <img class="nr003" src="https://raw.githubusercontent.com/wiki/jobisoft/jTDC/img_implementation/doublepage_TDC.png">
 </p>
 
-<p>By flipping the page bit, the former write-to-page becomes the read-from-page. To prevent further page flipping until the read-from-page has been readout completely, the page bit is locked until a "restart" command is send. So trigger inputs during readout will be ignored.</p>
+<p>By flipping the page bit, the former write-to-page becomes the read-from-page. To prevent further page flipping until the read-from-page has been read-out completely, the page bit is locked until a "restart" command is send. So trigger inputs during read-out will be ignored.</p>
 
 <h2>1.4 High resolution sampling & encoding</h2>
 

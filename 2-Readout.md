@@ -2,7 +2,7 @@
 <h1>###_WIKIDOC_TITLE_###</h1>
 WIKIDOC PDFONLY -->
 
-<p>If there is an event ready for readout, a read request to the EVENT-FIFO (0xbase8888) will return a 32bit word which contains its event number (highest 16 bits) and its event size (lowest 13 bits). Otherwise, it will return 0.</p>
+<p>If there is an event ready for read-out, a read request to the EVENT-FIFO (0xbase8888) will return a 32bit word which contains its event number (highest 16 bits) and its event size (lowest 13 bits). Otherwise, it will return 0.</p>
 
 <p>To obtain the actual event data, read as many 32bit words from the DATA-FIFO (0xbase4444) as indicated by the
 event size. Each of these 32bit words contains two 16bit words of TDC data. The possible types of 16bit words
