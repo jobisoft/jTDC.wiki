@@ -2,11 +2,9 @@
 <h1>###_WIKIDOC_TITLE_###</h1>
 WIKIDOC PDFONLY -->
 
-<p>If there is an event ready for read-out, a read request to the EVENT-FIFO (0xbase8888) will return a 32bit word which contains the event number (highest 16 bits) and the event size (lowest 13 bits). Otherwise, it will return 0.</p>
+If there is an event ready for read-out, a read request to the EVENT-FIFO (0xbase8888) will return a 32bit word which contains the event number (highest 16 bits) and the event size (lowest 13 bits). Otherwise, it will return 0.
 
-<p>To obtain the actual event data, read as many 32bit words from the DATA-FIFO (0xbase4444) as indicated by the
-event size. Each of these 32bit words contains two 16bit words of TDC data. The possible types of 16bit words
-are as follows:</p>
+To obtain the actual event data, read as many 32bit words from the DATA-FIFO (0xbase4444) as indicated by the event size. Each of these 32bit words contains two 16bit words of TDC data. The possible types of 16bit words are as follows:
 
 <p align="center" class="wiki_only">
 <img class="img_datafifo" src="https://raw.githubusercontent.com/wiki/jobisoft/jTDC/generated-images/datafifo.PNG">
@@ -26,13 +24,13 @@ WIKIDOC PDFONLY -->
 
 
 
-<p>An event always starts with a HEADER1 word followed by a HEADER2 word and ends with a TRAILER word. If the TRAILER word is not 32bit aligned, a FILLER word is inserted before the TRAILER.</p>
+An event always starts with a HEADER1 word followed by a HEADER2 word and ends with a TRAILER word. If the TRAILER word is not 32bit aligned, a FILLER word is inserted before the TRAILER.
 
-<p>The header words are followed by the hits of the event. The HIT word contains the channel number and the high resolution sampling information - the offset between the 200<i>MHz</i> sampling clock and the signal - but not the number of clock cycles since trigger. This information is send with the CLOCK word after the HIT word. If hits of different channels are within the same clock cycle, the clock information is send only once after the last hit of this group.</p>
+The header words are followed by the hits of the event. The HIT word contains the channel number and the high resolution sampling information - the offset between the 200<i>MHz</i> sampling clock and the signal - but not the number of clock cycles since trigger. This information is send with the CLOCK word after the HIT word. If hits of different channels are within the same clock cycle, the clock information is send only once after the last hit of this group.
 
-<h2>2.1 Extracting times from raw HIT and CLOCK words</h2>
+## 2.1 Extracting times from raw HIT and CLOCK words ##
 
-<p>For each hit the jTDC provides a 13bit clock counter (coarse sampling at 200<i>MHz</i>) and a 8bit high resolution sampling information. These two information can be combined to get the full 21bit tdc time information:</p>
+For each hit the jTDC provides a 13bit clock counter (coarse sampling at 200<i>MHz</i>) and a 8bit high resolution sampling information. These two information can be combined to get the full 21bit tdc time information:
 
 <p align="center" class="wiki_only">
 <img class="200mhz" src="https://raw.githubusercontent.com/wiki/jobisoft/jTDC/generated-images/200mhz.PNG">
@@ -45,7 +43,7 @@ WIKIDOC PDFONLY -->
 </table>
 WIKIDOC PDFONLY -->
 
-As described in the previous chapter, the coarse sampling was actually done at 400<i>MHz</i>, so bit #7 of the high resolution sampling information is simply the clock state of the 400<i>MHz</i> sampling clock and the true high resolution sampling information is only 7bit wide:</p>
+As described in the previous chapter, the coarse sampling was actually done at 400<i>MHz</i>, so bit #7 of the high resolution sampling information is simply the clock state of the 400<i>MHz</i> sampling clock and the true high resolution sampling information is only 7bit wide:
 
 <p align="center" class="wiki_only">
 <img class="img_400mhz" src="https://raw.githubusercontent.com/wiki/jobisoft/jTDC/generated-images/400mhz.PNG">
@@ -58,24 +56,23 @@ As described in the previous chapter, the coarse sampling was actually done at 4
 </table>
 WIKIDOC PDFONLY -->
 
-
 <p class="breakbefore">Filling these reduced 7bit high resolution bin numbers of a larger set of tdc events into a histogram, produces a differential nonliniarity plot:</p>
 
 <p align="center">
 <img class="readout_dnl" src="https://raw.githubusercontent.com/wiki/jobisoft/jTDC/img_labtests/dnl.pdf.jpg">
 </p>
 
-<p>If we assume that the input data is white noise and that we have enough statistics, the above bin distribution can be used to calculate the individual width of each bin by normalizing the integral of the histogram to 2.5<i>ns</i>:</p>
+If we assume that the input data is white noise and that we have enough statistics, the above bin distribution can be used to calculate the individual width of each bin by normalizing the integral of the histogram to 2.5<i>ns</i>:
 
 <p align="center">
 <img  class="readout_inl" src="https://raw.githubusercontent.com/wiki/jobisoft/jTDC/img_labtests/inl.pdf.jpg">
 </p>
 
-<p>From this data one can obtain the time for each tdc bin. This offline calibration needs to be done for each tdc channel. For a detailed howto look at the source of <i>jAnalyzer</i>, which is doing just that.</p>
+From this data one can obtain the time for each tdc bin. This offline calibration needs to be done for each tdc channel. For a detailed howto look at the source of <i>jAnalyzer</i>, which is doing just that.
 
-<h2>2.2 Error Flags</h2>
+## 2.2 Error Flags
 
-<p>During an event, the following errors could be encoded into the error flags of the TRAILER word:</p>
+During an event, the following errors could be encoded into the error flags of the TRAILER word:
 
 <table>
 <tr><td><b>bit</b></td><td><b>error</b></td><td><b>description</b></td></tr>
