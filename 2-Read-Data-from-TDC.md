@@ -70,7 +70,7 @@ If we assume that the input data is white noise and that we have enough statisti
 
 From this data one can obtain the time for each tdc bin. This offline calibration needs to be done for each tdc channel. For a detailed howto look at the source of <i>jAnalyzer</i>, which is doing just that.
 
-## 2.2 Error Flags
+## 2.2 Error flags
 
 During an event, the following errors could be encoded into the error flags of the TRAILER word:
 
